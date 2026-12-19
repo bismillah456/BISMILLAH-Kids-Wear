@@ -1,26 +1,363 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#26364b"><title>BISMILLAH Kids Wear | Admin</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BISMILLAH Kids Wear - Owner Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--ink:#26364b;--muted:#748091;--rose:#d97863;--line:#e9e5df;--cream:#fffaf4;--shadow:0 18px 50px #26364b14}*{box-sizing:border-box}body{margin:0;background:#f7f5f3;color:var(--ink);font-family:Inter,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}.top{background:var(--ink);color:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font:700 22px Georgia,serif;letter-spacing:1px}.brand small{display:block;font:700 9px Arial;letter-spacing:4px;color:#f0b8a9;margin-top:5px}.wrap{width:min(1000px,92%);margin:28px auto}.box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow);margin-bottom:20px}h1,h2{font-family:Georgia,serif;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;margin:0 0 20px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:11px;font-weight:800;color:#5f5a6d}.field input,.field select{width:100%;padding:13px;border:1px solid #e8e1e4;border-radius:11px;background:#fff;font-size:14px}.btn{padding:12px 18px;border-radius:30px;background:var(--ink);color:#fff;font-weight:700;font-size:13px}.btn.light{background:#fff1f4;color:#8d4b61}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.msg{font-size:13px;margin-top:12px;color:#5d6d55}.preview{display:none;width:120px;height:120px;object-fit:cover;border-radius:14px;border:1px solid var(--line);margin-top:10px}.items{margin-top:18px}.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.item img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#f5f1ee}.item .info{flex:1;min-width:0;font-size:13px}.item small{color:var(--muted)}.tiny{padding:8px 12px;border-radius:20px;font-size:11px;font-weight:700}.edit{background:#f1edff;color:#5c4e8b}.del{background:#fff0f2;color:#a44862}.hidden{display:none!important}.hint{font-size:11px;color:var(--muted);line-height:1.6}@media(max-width:600px){.grid{grid-template-columns:1fr}.box{padding:18px}.top{align-items:flex-start}}
-</style></head><body>
-<header class="top"><div class="brand">BISMILLAH<small>K I D S &nbsp; W E A R · ADMIN</small></div><a href="./" style="color:white;font-size:12px">View Store ↗</a></header>
+:root{
+--purple:#281832;--purple2:#3b2948;--coral:#d97863;
+--bg:#f5f2f5;--white:#fff;--muted:#817786;--line:#e9e1e9;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--purple);font-family:Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+header{
+background:var(--purple);color:white;padding:17px 22px;
+display:flex;justify-content:space-between;align-items:center;
+position:sticky;top:0;z-index:5
+}
+.brand{font-weight:bold;letter-spacing:1px}
+.brand small{display:block;color:#efb8aa;font-size:10px;margin-top:5px;letter-spacing:3px}
+header a{color:white;text-decoration:none;font-size:13px}
+.wrap{max-width:1100px;margin:28px auto;padding:0 20px 100px}
+h1{font-size:29px;margin:10px 0}
+h2{font-size:20px;margin:0 0 12px}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.panel,.stat{
+background:white;border:1px solid var(--line);border-radius:19px;
+padding:22px;margin-bottom:18px;box-shadow:0 8px 25px #28183208
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat strong{display:block;font-size:32px;margin:10px 0}
+.stat span{font-size:13px;color:var(--muted)}
+.stat i{float:right;font-style:normal;font-size:23px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:13px;font-weight:bold}
+.field input,.field select{
+width:100%;padding:13px;border:1px solid var(--line);
+border-radius:12px;background:white;outline:none
+}
+.btn{padding:13px 18px;border-radius:12px;background:var(--coral);color:white;font-weight:bold}
+.secondary{background:#f6e8e5;color:#884e47}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.msg{font-size:13px;margin-top:12px;color:#497a43}
+.error{color:#b33b4c}
+.product{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.product img,.placeholder{width:58px;height:58px;border-radius:12px;object-fit:cover;background:#f4edf2}
+.placeholder{display:grid;place-items:center;font-size:25px}
+.pinfo{flex:1;min-width:0}
+.pinfo b{display:block;font-size:14px}
+.pinfo small{display:block;color:var(--muted);margin-top:5px;font-size:12px}
+.tiny{padding:9px 11px;border-radius:20px;font-size:12px;font-weight:bold}
+.edit{background:#eee8f6;color:#624775}
+.del{background:#fff0f0;color:#a44862}
+.preview{display:none;width:110px;height:110px;object-fit:cover;border-radius:13px;margin-top:10px}
+.tabs{
+position:fixed;bottom:0;left:0;right:0;background:white;
+border-top:1px solid var(--line);display:flex;
+justify-content:space-around;padding:11px 3px calc(11px + env(safe-area-inset-bottom));
+z-index:10
+}
+.tab{background:none;color:#817786;font-size:12px;padding:8px 5px}
+.tab.active{color:#a32470;font-weight:bold}
+.hidden{display:none!important}
+.empty{padding:20px;border:1px dashed var(--line);border-radius:13px;color:var(--muted);font-size:13px;line-height:1.6}
+@media(max-width:650px){
+.wrap{padding:0 14px 100px;margin:18px auto}
+.stats{grid-template-columns:1fr 1fr;gap:10px}
+.stat{padding:16px}.stat strong{font-size:27px}
+.panel{padding:17px}.grid{grid-template-columns:1fr}
+.product{gap:8px}.product img,.placeholder{width:48px;height:48px}
+.tiny{padding:8px}
+.tab{font-size:11px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">BISMILLAH KIDS WEAR
+<small>OWNER DASHBOARD</small></div>
+<a href="./">View Store ↗</a>
+</header>
+
 <main class="wrap">
-<section class="box" id="loginBox"><h1>Store Admin Login</h1><p class="sub">Sign in to securely manage your online catalogue.</p><div class="grid"><div class="field"><label>ADMIN EMAIL</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email"></div><div class="field"><label>ADMIN PASSWORD</label><input id="adminPass" type="password" autocomplete="current-password" placeholder="Password"></div></div><div class="actions"><button class="btn" onclick="loginAdmin()">Login to dashboard</button></div><p class="msg" id="authMessage"></p></section>
-<section class="box hidden" id="dashboard"><h1>Store Dashboard</h1><p class="sub">Add products, upload photos from your phone gallery, edit prices and manage stock.</p>
-<div class="grid"><div class="field"><label>PRODUCT NAME</label><input id="newName" placeholder="e.g. Pink Party Dress"></div><div class="field"><label>CATEGORY</label><select id="newCat"><option>Girls</option><option>Boys</option><option>Sets</option></select></div><div class="field"><label>SELLING PRICE (Rs.)</label><input id="newPrice" type="number" min="0" value="2000"></div><div class="field"><label>STOCK</label><input id="newStock" type="number" min="0" value="1"></div><div class="field"><label>AGE RANGE / DESCRIPTION</label><input id="newAge" value="4 Years to 7 Years"></div><div class="field"><label>PRODUCT PHOTO (PHONE GALLERY)</label><input id="newPhoto" type="file" accept="image/png,image/jpeg,image/webp"><img id="preview" class="preview" alt="Selected product preview"><span class="hint">JPG, PNG or WEBP. Photo uploads to your Supabase Storage bucket.</span></div></div>
-<div class="actions"><button class="btn" onclick="saveProduct()">Save product</button><button class="btn light" onclick="resetForm()">Clear form</button><button class="btn light" onclick="logoutAdmin()">Logout</button></div><p class="msg" id="adminMessage"></p><div class="items" id="adminList"></div></section>
-</main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-const SUPABASE_URL="https://eoivubevrturmebmhqfc.supabase.co";const SUPABASE_KEY="sb_publishable_teOOxUn040UM4FkQ2s2mJw_R1IcpW1I";const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);const BUCKET="product-images";let products=[],editingId=null,selectedPhoto=null;
-const $=id=>document.getElementById(id);function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function money(n){return Number(n||0).toLocaleString("en-PK")}function fromRow(r){return {id:r.id,name:r.name,cat:r.category||"Girls",price:Number(r.price||0),age:r.description||"4 Years to 7 Years",image:r.image_url||"",stock:Number(r.stock||0)}}
-$('newPhoto').addEventListener('change',e=>{selectedPhoto=e.target.files?.[0]||null;const p=$('preview');if(selectedPhoto){p.src=URL.createObjectURL(selectedPhoto);p.style.display='block'}else{p.removeAttribute('src');p.style.display='none'}});
-async function loginAdmin(){const email=$('adminEmail').value.trim(),password=$('adminPass').value;$('authMessage').textContent='Signing in...';const {error}=await db.auth.signInWithPassword({email,password});if(error){$('authMessage').textContent='Login failed: '+error.message;return}$('loginBox').classList.add('hidden');$('dashboard').classList.remove('hidden');$('authMessage').textContent='';await loadAdmin()}
-async function logoutAdmin(){await db.auth.signOut();$('dashboard').classList.add('hidden');$('loginBox').classList.remove('hidden');$('adminPass').value=''}
-async function loadAdmin(){const {data,error}=await db.from('products').select('*').order('id');if(error){$('adminMessage').textContent='Could not load products: '+error.message;return}products=data.map(fromRow);renderAdmin()}
-async function uploadPhoto(file){const ext=(file.name.split('.').pop()||'jpg').toLowerCase();const path='products/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;const {error}=await db.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}
-function resetForm(){editingId=null;['newName'].forEach(id=>$(id).value='');$('newCat').value='Girls';$('newPrice').value=2000;$('newStock').value=1;$('newAge').value='4 Years to 7 Years';$('newPhoto').value='';selectedPhoto=null;$('preview').style.display='none';$('preview').removeAttribute('src')}
-async function saveProduct(){const name=$('newName').value.trim();if(!name){alert('Enter product name.');return}const msg=$('adminMessage');msg.textContent='Saving product...';try{let imageUrl=editingId?(products.find(p=>p.id===editingId)?.image||''):'';if(selectedPhoto)imageUrl=await uploadPhoto(selectedPhoto);const item={name,category:$('newCat').value,price:Number($('newPrice').value)||0,stock:Number($('newStock').value)||0,description:$('newAge').value.trim(),image_url:imageUrl};const result=editingId?await db.from('products').update(item).eq('id',editingId):await db.from('products').insert(item);if(result.error)throw result.error;msg.textContent='Product saved online.';resetForm();await loadAdmin()}catch(e){msg.textContent='Save failed: '+(e.message||e)+' (Check Storage bucket and policies.)'}}
-function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;editingId=id;$('newName').value=p.name;$('newCat').value=p.cat;$('newPrice').value=p.price;$('newStock').value=p.stock;$('newAge').value=p.age;$('newPhoto').value='';selectedPhoto=null;$('preview').style.display=p.image?'block':'none';if(p.image)$('preview').src=p.image;window.scrollTo({top:0,behavior:'smooth'})}
-async function deleteProduct(id){if(!confirm('Delete this product?'))return;const {error}=await db.from('products').delete().eq('id',id);if(error){$('adminMessage').textContent='Delete failed: '+error.message;return}await loadAdmin()}
-function renderAdmin(){$('adminList').innerHTML='<h2 style="font-size:21px;margin:20px 0 8px">Manage Products</h2>'+products.map(p=>`<div class="item">${p.image?`<img src="${esc(p.image)}" alt="">`:'<div style="width:64px;height:64px;border-radius:10px;background:#f4eeeb;display:grid;place-items:center">👕</div>'}<div class="info"><b>${esc(p.name)}</b><br><small>${esc(p.cat)} · Rs. ${money(p.price)} · Stock ${p.stock}</small></div><button class="tiny edit" onclick="editProduct(${p.id})">Edit</button><button class="tiny del" onclick="deleteProduct(${p.id})">Delete</button></div>`).join('')||'<p class="hint">No products added yet.</p>'}
-(async()=>{const {data}=await db.auth.getSession();if(data.session){$('loginBox').classList.add('hidden');$('dashboard').classList.remove('hidden');await loadAdmin()}})();
-</script></body></html>
+<section id="login" class="panel" style="max-width:550px;margin:55px auto">
+<h1>Welcome Back</h1>
+<p class="muted">Login to manage your store.</p>
+<div class="field">
+<label>Email</label>
+<input id="email" type="email" placeholder="Admin email">
+</div>
+<br>
+<div class="field">
+<label>Password</label>
+<input id="password" type="password" placeholder="Password">
+</div>
+<div class="actions">
+<button class="btn" onclick="loginAdmin()">Login Dashboard</button>
+</div>
+<p id="authMsg" class="msg"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+<div id="overviewPage">
+<h1>Overview</h1>
+<p class="muted">Your store at a glance.</p>
+<div class="stats">
+<div class="stat"><i>🧸</i><strong id="total">0</strong><span>Products</span></div>
+<div class="stat"><i>📦</i><strong id="stock">0</strong><span>Stock Units</span></div>
+<div class="stat"><i>⚠️</i><strong id="out">0</strong><span>Out of Stock</span></div>
+<div class="stat"><i>🛍️</i><strong>—</strong><span>Orders - Not connected</span></div>
+<div class="stat"><i>⭐</i><strong>—</strong><span>Reviews - Not connected</span></div>
+<div class="stat"><i>💬</i><strong>WhatsApp</strong><span>Customer checkout</span></div>
+</div>
+<div class="panel">
+<h2>Welcome to your store</h2>
+<p class="muted">Manage your products and inventory here.</p>
+<button class="btn" onclick="showPage('products')">Manage Products</button>
+</div>
+</div>
+
+<div id="productsPage" class="hidden">
+<h1>Products</h1>
+<p class="muted">Add products and upload photos from your phone.</p>
+<div class="panel">
+<h2 id="formHeading">Add New Product</h2>
+<div class="grid">
+<div class="field">
+<label>Product Name</label>
+<input id="pname" placeholder="Product name">
+</div>
+<div class="field">
+<label>Category</label>
+<select id="category">
+<option>Girls</option><option>Boys</option><option>Sets</option>
+</select>
+</div>
+<div class="field">
+<label>Price (Rs.)</label>
+<input id="price" type="number" min="0" value="2000">
+</div>
+<div class="field">
+<label>Stock</label>
+<input id="quantity" type="number" min="0" value="1">
+</div>
+<div class="field">
+<label>Description / Age</label>
+<input id="description" value="4 Years to 7 Years">
+</div>
+<div class="field">
+<label>Product Photo</label>
+<input id="photo" type="file" accept="image/*">
+<img id="preview" class="preview" alt="Preview">
+</div>
+</div>
+<div class="actions">
+<button class="btn" id="saveBtn" onclick="saveProduct()">Save Product</button>
+<button class="btn secondary" onclick="resetForm()">Clear</button>
+</div>
+<p id="productMsg" class="msg"></p>
+</div>
+<div class="panel">
+<h2>Product Catalogue</h2>
+<div id="list">Loading products...</div>
+</div>
+</div>
+
+<div id="ordersPage" class="hidden">
+<h1>Orders</h1>
+<div class="panel empty">
+Your existing WhatsApp checkout remains active.
+Online orders dashboard requires an orders database and checkout integration.
+</div>
+</div>
+
+<div id="reviewsPage" class="hidden">
+<h1>Reviews</h1>
+<div class="panel empty">
+Customer reviews feature needs a reviews database and customer review form.
+</div>
+</div>
+
+<div id="settingsPage" class="hidden">
+<h1>Store Settings</h1>
+<div class="panel">
+<h2>Store Information</h2>
+<div class="grid">
+<div class="field"><label>Store Name</label><input value="BISMILLAH Kids Wear" disabled></div>
+<div class="field"><label>WhatsApp</label><input value="923112226943" disabled></div>
+<div class="field"><label>Tagline</label><input value="Little Styles, Big Smiles" disabled></div>
+<div class="field"><label>Currency</label><input value="Rs." disabled></div>
+</div>
+<p class="muted">Online settings editor requires a store settings database table.</p>
+</div>
+</div>
+</section>
+</main>
+
+<nav id="navigation" class="tabs hidden">
+<button class="tab active" data-page="overview" onclick="showPage('overview')">Overview</button>
+<button class="tab" data-page="products" onclick="showPage('products')">Products</button>
+<button class="tab" data-page="orders" onclick="showPage('orders')">Orders</button>
+<button class="tab" data-page="reviews" onclick="showPage('reviews')">Reviews</button>
+<button class="tab" data-page="settings" onclick="showPage('settings')">Settings</button>
+</nav>
+
+<script>
+const SUPABASE_URL="https://eoivubevrturmebmhqfc.supabase.co";
+const SUPABASE_KEY="sb_publishable_teOOxUn040UM4FkQ2s2mJw_R1IcpW1I";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const BUCKET="product-images";
+let products=[],editing=null,photo=null,photoPreview=null;
+const $=id=>document.getElementById(id);
+
+function showPage(page){
+["overview","products","orders","reviews","settings"].forEach(p=>{
+$(p+"Page").classList.toggle("hidden",p!==page);
+});
+document.querySelectorAll(".tab").forEach(b=>{
+b.classList.toggle("active",b.dataset.page===page);
+});
+if(page==="products")loadProducts();
+}
+
+async function loginAdmin(){
+$("authMsg").textContent="Logging in...";
+const {error}=await db.auth.signInWithPassword({
+email:$("email").value.trim(),
+password:$("password").value
+});
+if(error){$("authMsg").textContent=error.message;return;}
+openDashboard();
+}
+
+function openDashboard(){
+$("login").classList.add("hidden");
+$("dashboard").classList.remove("hidden");
+$("navigation").classList.remove("hidden");
+loadProducts();
+}
+
+async function loadProducts(){
+const {data,error}=await db.from("products").select("*").order("id");
+if(error){$("list").textContent=error.message;return;}
+products=data||[];
+$("total").textContent=products.length;
+$("stock").textContent=products.reduce((a,p)=>a+Number(p.stock||0),0);
+$("out").textContent=products.filter(p=>Number(p.stock||0)<=0).length;
+renderProducts();
+}
+
+function renderProducts(){
+$("list").innerHTML=products.map(p=>`
+<div class="product">
+${p.image_url?`<img src="${escapeHTML(p.image_url)}" alt="">`:'<div class="placeholder">👕</div>'}
+<div class="pinfo">
+<b>${escapeHTML(p.name)}</b>
+<small>${escapeHTML(p.category)} · Rs. ${Number(p.price).toLocaleString()} · Stock ${p.stock}</small>
+</div>
+<button class="tiny edit" onclick="editProduct(${Number(p.id)})">Edit</button>
+<button class="tiny del" onclick="deleteProduct(${Number(p.id)})">Delete</button>
+</div>`).join("")||'<div class="empty">No products yet. Add your first product.</div>';
+}
+
+function escapeHTML(s){
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+$("photo").addEventListener("change",e=>{
+photo=e.target.files[0]||null;
+if(photoPreview)URL.revokeObjectURL(photoPreview);
+if(photo){
+photoPreview=URL.createObjectURL(photo);
+$("preview").src=photoPreview;
+$("preview").style.display="block";
+}else{$("preview").style.display="none";}
+});
+
+async function uploadPhoto(file){
+const ext=(file.name.split(".").pop()||"jpg").toLowerCase();
+const path="products/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+const {error}=await db.storage.from(BUCKET).upload(path,file);
+if(error)throw error;
+return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+function resetForm(){
+editing=null;photo=null;
+$("pname").value="";
+$("category").value="Girls";
+$("price").value=2000;
+$("quantity").value=1;
+$("description").value="4 Years to 7 Years";
+$("photo").value="";
+$("preview").style.display="none";
+$("formHeading").textContent="Add New Product";
+$("saveBtn").textContent="Save Product";
+}
+
+async function saveProduct(){
+const name=$("pname").value.trim();
+if(!name){$("productMsg").textContent="Enter product name first.";return;}
+$("saveBtn").disabled=true;
+$("productMsg").textContent="Saving...";
+try{
+let image_url=editing?products.find(p=>p.id===editing)?.image_url||"":"";
+if(photo)image_url=await uploadPhoto(photo);
+const item={
+name,category:$("category").value,
+price:Number($("price").value)||0,
+stock:Number($("quantity").value)||0,
+description:$("description").value.trim(),
+image_url
+};
+const result=editing
+?await db.from("products").update(item).eq("id",editing)
+:await db.from("products").insert(item);
+if(result.error)throw result.error;
+$("productMsg").textContent="Product saved successfully!";
+resetForm();
+await loadProducts();
+}catch(e){
+$("productMsg").textContent="Error: "+e.message+". Photo upload requires the product-images Storage bucket and upload policies in Supabase.";
+$("productMsg").classList.add("error");
+}finally{$("saveBtn").disabled=false;}
+}
+
+function editProduct(id){
+const p=products.find(x=>String(x.id)===String(id));
+if(!p)return;
+editing=p.id;
+$("pname").value=p.name;
+$("category").value=p.category||"Girls";
+$("price").value=p.price;
+$("quantity").value=p.stock;
+$("description").value=p.description||"";
+$("preview").src=p.image_url||"";
+$("preview").style.display=p.image_url?"block":"none";
+$("formHeading").textContent="Edit Product";
+$("saveBtn").textContent="Update Product";
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function deleteProduct(id){
+if(!confirm("Delete this product?"))return;
+const {error}=await db.from("products").delete().eq("id",id);
+if(error){alert(error.message);return;}
+loadProducts();
+}
+
+(async()=>{
+const {data}=await db.auth.getSession();
+if(data.session)openDashboard();
+})();
+</script>
+</body>
+</html>
