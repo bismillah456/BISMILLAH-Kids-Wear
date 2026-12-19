@@ -29,7 +29,7 @@ footer{background:#26364b;color:white;text-align:center;padding:35px 15px}footer
 <div class="announcement">✦ LITTLE FASHION · BIG SMILES · SPECIAL PRICES ✦</div>
 <header>
   <div class="brand">BISMILLAH<small>K I D S &nbsp; W E A R</small></div>
-  <nav><button class="btn soft" onclick="scrollShop()">Shop</button><button class="btn soft" onclick="showCart()">Cart (<span id="count">0</span>)</button><button class="btn" onclick="showAdmin()">Admin</button></nav>
+  <nav><button class="btn soft" onclick="scrollShop()">Shop</button><button class="btn soft" onclick="showCart()">Cart (<span id="count">0</span>)</button></nav>
 </header>
 <section class="hero">
   <div><div class="eyebrow">A little extra joy in every outfit</div><h1>Little Styles,<br><em>Big Smiles!</em></h1><p>Discover adorable everyday looks and special outfits for your little ones. Thoughtful styles, cheerful colours and lovely prices.</p><button class="btn" onclick="scrollShop()">EXPLORE COLLECTION &nbsp; →</button></div>
@@ -42,32 +42,7 @@ footer{background:#26364b;color:white;text-align:center;padding:35px 15px}footer
     <div class="grid" id="products"></div>
   </section>
   <section class="panel" id="cartPanel"><h2>Your Shopping Bag 🛍️</h2><p class="sub">Your selected BISMILLAH Kids Wear designs.</p><div id="cartItems"></div><h3 id="cartTotal">Total: Rs. 0</h3><button class="btn" onclick="orderCart()">ORDER ON WHATSAPP</button></section>
-  <section class="panel" id="adminPanel">
-    <div id="loginBox">
-      <h2>Store Admin</h2><p class="sub">Sign in with your Supabase admin email and password.</p>
-      <div class="fieldgrid" style="max-width:520px">
-        <div class="field"><label>ADMIN EMAIL</label><input id="adminEmail" type="email" placeholder="Your admin email" autocomplete="username"></div>
-        <div class="field"><label>ADMIN PASSWORD</label><input id="adminPass" type="password" placeholder="Your admin password" autocomplete="current-password"></div>
-      </div>
-      <div class="admin-actions"><button class="btn" onclick="loginAdmin()">Login to dashboard</button></div>
-      <p class="sub" id="authMessage" style="margin-top:12px"></p>
-    </div>
-    <div id="dashboard" style="display:none">
-      <h2>Store Dashboard</h2><p class="sub">Changes here are saved online and shown to every visitor.</p>
-      <div class="fieldgrid">
-        <div class="field"><label>PRODUCT NAME</label><input id="newName" placeholder="e.g. Pink Party Dress"></div>
-        <div class="field"><label>CATEGORY</label><select id="newCat"><option>Girls</option><option>Boys</option><option>Sets</option></select></div>
-        <div class="field"><label>SELLING PRICE (Rs.)</label><input id="newPrice" type="number" min="0" value="2000"></div>
-        <div class="field"><label>STOCK</label><input id="newStock" type="number" min="0" value="1"></div>
-        <div class="field"><label>AGE RANGE / DESCRIPTION</label><input id="newAge" value="4 Years to 7 Years"></div>
-        <div class="field"><label>PRODUCT IMAGE URL (OPTIONAL)</label><input id="newImage" placeholder="https://..."></div>
-      </div>
-      <div class="admin-actions"><button class="btn" onclick="saveProduct()">Save product</button><button class="btn soft" onclick="resetForm()">Clear form</button><button class="btn soft" onclick="logoutAdmin()">Logout</button></div>
-      <p class="sub" id="adminMessage" style="margin-top:12px"></p>
-      <div class="admin-list" id="adminList"></div>
-    </div>
-  </section>
-  <section class="about"><h2>Made for Little Moments 💗</h2><p>Welcome to BISMILLAH Kids Wear — a cheerful collection of outfits for children. Choose your favourite design and place your order directly through WhatsApp.</p></section>
+<section class="about"><h2>Made for Little Moments 💗</h2><p>Welcome to BISMILLAH Kids Wear — a cheerful collection of outfits for children. Choose your favourite design and place your order directly through WhatsApp.</p></section>
 </main>
 <footer><strong>BISMILLAH Kids Wear</strong><p>Little Styles, Big Smiles<br>Thank you for shopping with us ♡</p></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -76,7 +51,7 @@ const SUPABASE_URL="https://eoivubevrturmebmhqfc.supabase.co";
 const SUPABASE_KEY="sb_publishable_teOOxUn040UM4FkQ2s2mJw_R1IcpW1I";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const WA="923112226943";
-let products=[],cart=[],editingId=null;
+let products=[],cart=[];
 const initial=[
 ["Sky Blue Belted Two-Piece","Sets","🩵","blue"],["Yellow Top & Denim Cargo","Girls","👚","yellow"],["Black Waistcoat & White Shirt Set","Boys","🖤","dark"],["Maroon Shirt & Trouser Set","Boys","👔","pink"],["Yellow Jacket & Denim Set","Boys","💛","yellow"],["Yellow Floral Two-Piece","Girls","🌼","yellow"],["Blue & White LOVE Set","Girls","💙","blue"],["Purple ABC Two-Piece","Girls","💜","pink"],["Lavender Bow Two-Piece","Girls","🎀","pink"]];
 function money(n){return Number(n||0).toLocaleString("en-PK")}
@@ -96,36 +71,9 @@ function removeCart(i){cart.splice(i,1);updateCart()}
 function sendWhatsApp(items){let total=items.reduce((s,p)=>s+Number(p.price),0);let lines=items.map(p=>`- ${p.name} | Age ${p.age||"4 Years to 7 Years"} | Rs. ${p.price}`);let msg=`Assalam-o-Alaikum! I want to order from BISMILLAH Kids Wear.\n\n${lines.join("\n")}\n\nTotal: Rs. ${total}\nPlease confirm my order. Kindly arrange home delivery.`;window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank")}
 function buyNow(id){let p=products.find(x=>x.id===id);if(p)sendWhatsApp([p])}
 function orderCart(){if(!cart.length){alert("Your cart is empty.");return}sendWhatsApp(cart)}
-function hidePanels(){document.getElementById("cartPanel").style.display="none";document.getElementById("adminPanel").style.display="none"}
+function hidePanels(){document.getElementById("cartPanel").style.display="none"}
 function showCart(){hidePanels();let el=document.getElementById("cartPanel");el.style.display="block";updateCart();el.scrollIntoView({behavior:"smooth"})}
-function showAdmin(){hidePanels();let el=document.getElementById("adminPanel");el.style.display="block";el.scrollIntoView({behavior:"smooth"})}
-async function loginAdmin(){
-  const email=document.getElementById("adminEmail").value.trim(),password=document.getElementById("adminPass").value;
-  const msg=document.getElementById("authMessage");msg.textContent="Signing in...";
-  const {error}=await db.auth.signInWithPassword({email,password});
-  if(error){msg.textContent="Login failed: "+error.message;return}
-  document.getElementById("loginBox").style.display="none";document.getElementById("dashboard").style.display="block";msg.textContent="";
-  const {data:existing,error:readError}=await db.from("products").select("id").limit(1);
-  if(!readError && existing.length===0){
-    const seed=initial.map(x=>({name:x[0],category:x[1],description:"4 Years to 7 Years",price:2000,image_url:"",stock:1}));
-    const {error:seedError}=await db.from("products").insert(seed);
-    if(seedError)document.getElementById("adminMessage").textContent="Could not add starter products: "+seedError.message;
-  }
-  await loadProducts();await renderAdmin();
-}
-async function logoutAdmin(){await db.auth.signOut();document.getElementById("dashboard").style.display="none";document.getElementById("loginBox").style.display="block";document.getElementById("adminPass").value=""}
-function resetForm(){editingId=null;["newName","newImage"].forEach(id=>document.getElementById(id).value="");document.getElementById("newCat").value="Girls";document.getElementById("newPrice").value=2000;document.getElementById("newStock").value=1;document.getElementById("newAge").value="4 Years to 7 Years"}
-async function saveProduct(){
-  const name=document.getElementById("newName").value.trim();if(!name)return alert("Enter product name.");
-  const item={name,category:document.getElementById("newCat").value,price:Number(document.getElementById("newPrice").value)||0,stock:Number(document.getElementById("newStock").value)||0,description:document.getElementById("newAge").value.trim(),image_url:document.getElementById("newImage").value.trim()};
-  const msg=document.getElementById("adminMessage");msg.textContent="Saving...";
-  let result=editingId?await db.from("products").update(item).eq("id",editingId):await db.from("products").insert(item);
-  if(result.error){msg.textContent="Save failed: "+result.error.message;return}
-  msg.textContent="Product saved online.";resetForm();await loadProducts();await renderAdmin();
-}
-async function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;editingId=id;document.getElementById("newName").value=p.name;document.getElementById("newCat").value=p.cat;document.getElementById("newPrice").value=p.price;document.getElementById("newStock").value=p.stock;document.getElementById("newAge").value=p.age||"";document.getElementById("newImage").value=p.image||"";document.querySelector("#adminPanel").scrollIntoView({behavior:"smooth"})}
-async function deleteProduct(id){if(!confirm("Delete this product?"))return;const {error}=await db.from("products").delete().eq("id",id);if(error){document.getElementById("adminMessage").textContent="Delete failed: "+error.message;return}await loadProducts();await renderAdmin()}
-async function renderAdmin(){const {data,error}=await db.from("products").select("*").order("id");if(error){document.getElementById("adminList").textContent=error.message;return}products=data.map(fromRow);document.getElementById("adminList").innerHTML="<h3>Manage products</h3>"+products.map(p=>`<div class="admin-row"><span><b>${esc(p.name)}</b><br><small>${esc(p.cat)} · Rs. ${money(p.price)} · Stock ${p.stock}</small></span><button class="tiny edit" onclick="editProduct(${p.id})">Edit</button><button class="tiny del" onclick="deleteProduct(${p.id})">Delete</button></div>`).join("")}
+
 loadProducts();
 </script>
 </body></html>
