@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff8f5">
+<title>BISMILLAH Kids Wear | Little Styles, Big Smiles</title>
+<style>
+:root{--ink:#26364b;--muted:#748091;--pink:#f4c8bd;--rose:#d97863;--cream:#fffaf4;--lav:#eaf1f7;--line:#e9e5df;--gold:#d8b879;--shadow:0 18px 50px #26364b14}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:Inter,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}
+.announcement{background:#26364b;color:#fff;text-align:center;padding:10px 14px;font-size:11px;letter-spacing:1.5px;font-weight:700}
+header{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:15px clamp(16px,5vw,76px);display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-family:Georgia,serif;font-size:23px;font-weight:700;letter-spacing:1px}.brand small{display:block;font:700 9px Arial;letter-spacing:4px;color:var(--rose);margin-top:4px}
+nav{display:flex;align-items:center;gap:8px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 18px;border-radius:30px;background:var(--ink);color:white;font-weight:700;font-size:12px;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px #24223825}.btn.soft{background:#fff1f4;color:#8d4b61}.btn.gold{background:var(--gold);color:#30263a}.iconbtn{background:#fff1f4;color:var(--ink);padding:11px 14px;border-radius:30px;font-weight:700}
+.hero{width:min(1320px,92%);margin:28px auto 44px;min-height:490px;border-radius:30px;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;background:linear-gradient(120deg,#fff8ed,#eaf1f7 58%,#fce9e2);position:relative;padding:clamp(28px,6vw,82px)}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border-radius:50%;background:#ffffff66;right:10%;top:-190px}.eyebrow{font-size:10px;letter-spacing:3px;color:#a45c75;font-weight:800;text-transform:uppercase}.hero h1{font:700 clamp(42px,6vw,76px)/.98 Georgia,serif;letter-spacing:-2px;margin:18px 0}.hero h1 em{color:var(--rose);font-weight:400}.hero p{max-width:470px;line-height:1.8;color:#696579;font-size:14px;margin-bottom:25px}.hero-art{display:flex;align-items:center;justify-content:center;position:relative;min-height:300px}.hero-circle{width:min(330px,80%);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#fffdf8,#f3ddd3);box-shadow:0 25px 55px #8f63721c;display:flex;align-items:center;justify-content:center;font-size:clamp(110px,16vw,180px);transform:rotate(-7deg);animation:float 4s ease-in-out infinite}.float-tag{position:absolute;background:#fff;padding:13px 17px;border-radius:15px;box-shadow:var(--shadow);font-size:11px;font-weight:800}.tag1{top:12%;right:2%}.tag2{bottom:10%;left:0}@keyframes float{50%{transform:translateY(-12px) rotate(-3deg)}}
+.wrap{width:min(1200px,92%);margin:auto}.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:65px}.perk{border:1px solid var(--line);border-radius:17px;padding:20px;text-align:center;background:#fffaf9;font-size:12px;font-weight:700}.perk b{display:block;font-size:23px;margin-bottom:8px}
+.heading{text-align:center;margin:0 auto 27px}.heading small{font-size:10px;letter-spacing:3px;color:var(--rose);font-weight:800}.heading h2{font:700 clamp(28px,4vw,42px) Georgia,serif;margin:9px 0}.heading p{color:var(--muted);font-size:13px}
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 25px}.filters button{padding:10px 17px;border-radius:30px;background:#f7f4f5;color:#696579;font-size:11px;font-weight:700}.filters button.active{background:var(--ink);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:white;transition:.25s}.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}.visual{height:280px;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#eaf1f7,#fff5ed);overflow:hidden}.visual.yellow{background:linear-gradient(145deg,#fff1d7,#eaf1f7)}.visual.pink{background:linear-gradient(145deg,#f9e5df,#e9eef7)}.visual.dark{background:linear-gradient(145deg,#e8edf2,#f7e8e1)}.visual img{width:100%;height:100%;object-fit:cover}.garment{font-size:112px;filter:drop-shadow(0 16px 12px #24223818);transition:.3s}.card:hover .garment{transform:scale(1.08) rotate(-4deg)}.pill{position:absolute;top:14px;left:14px;background:#ffffffdf;border-radius:30px;padding:7px 10px;font-size:9px;letter-spacing:1px;font-weight:800}.sale{position:absolute;right:14px;top:14px;background:var(--rose);color:#fff;border-radius:30px;padding:7px 10px;font-size:9px;font-weight:800}.details{padding:17px}.details h3{font:700 17px Georgia,serif;margin:0 0 8px}.meta{font-size:11px;color:var(--muted);margin-bottom:13px}.old{font-size:12px;color:#aaa;text-decoration:line-through;margin-right:7px}.price{font-size:19px;font-weight:800;color:#b55373}.saving{font-size:10px;color:#a45c75;margin-top:5px;font-weight:700}.actions{display:flex;gap:8px;margin-top:16px}.actions button{flex:1;padding:11px 7px;font-size:11px}.actions .outline{background:white;color:var(--ink);border:1px solid var(--line);border-radius:30px;font-weight:700}
+.about{margin:70px 0 55px;border-radius:25px;text-align:center;padding:42px 22px;background:linear-gradient(110deg,#fff1dc,#f8e5df,#eaf1f7)}.about h2{font:700 32px Georgia,serif;margin:0 0 12px}.about p{max-width:680px;margin:auto;color:#696579;line-height:1.8;font-size:13px}
+footer{background:#26364b;color:white;text-align:center;padding:35px 15px}footer strong{font:700 21px Georgia,serif}footer p{color:#c9c4d1;font-size:11px;line-height:1.7}
+.panel{display:none;margin:28px 0 45px;padding:24px;border:1px solid var(--line);border-radius:22px;background:#fffdfd;box-shadow:var(--shadow)}.panel h2{font:700 27px Georgia,serif;margin:0 0 7px}.sub{color:var(--muted);font-size:12px;margin:0 0 20px}.fieldgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:11px;font-weight:800;color:#5f5a6d}.field input,.field select{width:100%;padding:12px;border:1px solid #e8e1e4;border-radius:11px;background:#fff;font-size:13px;outline:none}.field input:focus,.field select:focus{border-color:var(--rose)}.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.admin-list{margin-top:20px}.admin-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:12px 0;font-size:12px}.admin-row span{flex:1}.tiny{padding:8px 12px;border-radius:20px;font-size:10px;font-weight:700}.tiny.edit{background:#f1edff;color:#5c4e8b}.tiny.del{background:#fff0f2;color:#a44862}.notice{background:#fff5df;color:#735b2e;padding:12px;border-radius:12px;font-size:11px;line-height:1.6;margin-top:16px}
+.cartline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.cartline button{background:#fff0f2;color:#a44862;border-radius:20px;padding:7px 10px;font-size:10px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero{min-height:400px}.visual{height:230px}}
+@media(max-width:560px){header{padding:12px 4%}.brand{font-size:18px}.brand small{font-size:8px;letter-spacing:2px}nav{gap:5px}nav .btn{padding:10px 11px;font-size:10px}.hero{grid-template-columns:1fr;text-align:center;min-height:0;padding:35px 22px 20px}.hero p{margin:0 auto 20px}.hero-art{min-height:230px}.hero-circle{width:210px}.tag1{right:0}.tag2{left:0}.perks{grid-template-columns:1fr;gap:9px;margin-bottom:48px}.perk{padding:14px}.grid{gap:10px}.visual{height:165px}.garment{font-size:70px}.details{padding:11px}.details h3{font-size:14px}.actions{flex-direction:column;gap:6px}.actions button{width:100%}.fieldgrid{grid-template-columns:1fr}.panel{padding:17px}.about h2{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="announcement">✦ LITTLE FASHION · BIG SMILES · SPECIAL PRICES ✦</div>
+<header>
+  <div class="brand">BISMILLAH<small>K I D S &nbsp; W E A R</small></div>
+  <nav><button class="btn soft" onclick="scrollShop()">Shop</button><button class="btn soft" onclick="showCart()">Cart (<span id="count">0</span>)</button><button class="btn" onclick="showAdmin()">Admin</button></nav>
+</header>
+<section class="hero">
+  <div><div class="eyebrow">A little extra joy in every outfit</div><h1>Little Styles,<br><em>Big Smiles!</em></h1><p>Discover adorable everyday looks and special outfits for your little ones. Thoughtful styles, cheerful colours and lovely prices.</p><button class="btn" onclick="scrollShop()">EXPLORE COLLECTION &nbsp; →</button></div>
+  <div class="hero-art"><div class="hero-circle">🧸</div><div class="float-tag tag1">♡ Made for little stars</div><div class="float-tag tag2">New looks · Happy kids</div></div>
+</section>
+<main class="wrap">
+  <div class="perks"><div class="perk"><b>🎀</b>Lovely kids styles</div><div class="perk"><b>🏷️</b>Special sale prices</div><div class="perk"><b>🏡</b>Home delivery arranged</div></div>
+  <section id="shop"><div class="heading"><small>SHOP THE LOOK</small><h2>Our Kids Collection</h2><p>Find a little something special ✨</p></div>
+    <div class="filters"><button class="active" onclick="filterProducts('All',this)">All Designs</button><button onclick="filterProducts('Girls',this)">Girls</button><button onclick="filterProducts('Boys',this)">Boys</button><button onclick="filterProducts('Sets',this)">Co-ord Sets</button></div>
+    <div class="grid" id="products"></div>
+  </section>
+  <section class="panel" id="cartPanel"><h2>Your Shopping Bag 🛍️</h2><p class="sub">Your selected BISMILLAH Kids Wear designs.</p><div id="cartItems"></div><h3 id="cartTotal">Total: Rs. 0</h3><button class="btn" onclick="orderCart()">ORDER ON WHATSAPP</button></section>
+  <section class="panel" id="adminPanel">
+    <div id="loginBox"><h2>Store Admin</h2><p class="sub">Sign in to manage your product catalogue.</p><div class="field" style="max-width:360px"><label>ADMIN PASSWORD</label><input id="adminPass" type="password" placeholder="Enter admin password"></div><div class="admin-actions"><button class="btn" onclick="loginAdmin()">Login to dashboard</button></div><p class="sub" style="margin-top:12px">First-time demo password: <b>1234</b></p></div>
+    <div id="dashboard" style="display:none">
+      <h2>Store Dashboard</h2><p class="sub">Manage products displayed in your online store.</p>
+      <div class="fieldgrid">
+        <div class="field"><label>PRODUCT NAME</label><input id="newName" placeholder="e.g. Pink Party Dress"></div>
+        <div class="field"><label>CATEGORY</label><select id="newCat"><option>Girls</option><option>Boys</option><option>Sets</option></select></div>
+        <div class="field"><label>SELLING PRICE (Rs.)</label><input id="newPrice" type="number" value="2000"></div>
+        <div class="field"><label>OLD PRICE (Rs.)</label><input id="newOld" type="number" value="2300"></div>
+        <div class="field"><label>AGE RANGE</label><input id="newAge" value="4 Years to 7 Years"></div>
+        <div class="field"><label>PRODUCT IMAGE URL (OPTIONAL)</label><input id="newImage" placeholder="https://..."></div>
+        <div class="field"><label>EMOJI / DISPLAY ICON</label><input id="newEmoji" value="👕"></div>
+        <div class="field"><label>BACKGROUND STYLE</label><select id="newTone"><option value="blue">Pastel Blue</option><option value="pink">Soft Pink</option><option value="yellow">Warm Yellow</option><option value="dark">Lavender Grey</option></select></div>
+      </div>
+      <div class="admin-actions"><button class="btn" onclick="saveProduct()">Save product</button><button class="btn soft" onclick="resetForm()">Clear form</button><button class="btn soft" onclick="logoutAdmin()">Logout</button></div>
+      <div class="admin-list" id="adminList"></div>
+      <div class="notice"><b>Important:</b> This is a standalone HTML demo. Admin changes are saved only in this browser/device using local storage. For a secure live admin panel that updates the website for every visitor, connect a database and server-side authentication before publishing.</div>
+    </div>
+  </section>
+  <section class="about"><h2>Made for Little Moments 💗</h2><p>Welcome to BISMILLAH Kids Wear — a cheerful collection of outfits for children. Choose your favourite design and place your order directly through WhatsApp.</p></section>
+</main>
+<footer><strong>BISMILLAH Kids Wear</strong><p>Little Styles, Big Smiles<br>Thank you for shopping with us ♡</p></footer>
+<script>
+const initial=[
+["Sky Blue Belted Two-Piece","Sets","🩵","blue"],["Yellow Top & Denim Cargo","Girls","👚","yellow"],["Black Waistcoat & White Shirt Set","Boys","🖤","dark"],["Maroon Shirt & Trouser Set","Boys","👔","pink"],["Yellow Jacket & Denim Set","Boys","💛","yellow"],["Yellow Floral Two-Piece","Girls","🌼","yellow"],["Blue & White LOVE Set","Girls","💙","blue"],["Purple ABC Two-Piece","Girls","💜","pink"],["Lavender Bow Two-Piece","Girls","🎀","pink"]];
+let products=JSON.parse(localStorage.getItem("bkw-products")||"null")||initial.map((x,i)=>({id:i+1,name:x[0],cat:x[1],emoji:x[2],tone:x[3],age:"4 Years to 7 Years",price:2000,old:2300,image:""}));
+let cart=[],editingId=null;
+const WA="923112226943";
+function money(n){return Number(n||0).toLocaleString("en-PK")}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function persist(){localStorage.setItem("bkw-products",JSON.stringify(products))}
+function render(items=products){document.getElementById("products").innerHTML=items.map(p=>`<article class="card"><div class="visual ${esc(p.tone||"blue")}">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.style.display='none'">`:`<span class="garment">${esc(p.emoji||"👕")}</span>`}<span class="pill">DESIGN ${p.id}</span><span class="sale">SPECIAL PRICE</span></div><div class="details"><h3>${esc(p.name)}</h3><div class="meta">Age: ${esc(p.age||"4 Years to 7 Years")}</div><div><span class="old">Rs. ${money(p.old||2300)}</span><span class="price">Rs. ${money(p.price||2000)}</span></div><div class="saving">You save Rs. ${money((p.old||2300)-(p.price||2000))}</div><div class="actions"><button class="btn" onclick="addCart(${p.id})">Add to Bag</button><button class="outline" onclick="buyNow(${p.id})">Buy Now</button></div></div></article>`).join("")||"<p>No products in this category yet.</p>"}
+function filterProducts(cat,btn){document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render(cat==="All"?products:products.filter(p=>p.cat===cat))}
+function scrollShop(){document.getElementById("shop").scrollIntoView({behavior:"smooth"})}
+function addCart(id){let p=products.find(x=>x.id===id);if(p){cart.push(p);updateCart();document.getElementById("count").textContent=cart.length}}
+function updateCart(){document.getElementById("cartItems").innerHTML=cart.length?cart.map((p,i)=>`<div class="cartline"><span>${esc(p.name)}</span><strong>Rs. ${money(p.price)}</strong><button onclick="removeCart(${i})">Remove</button></div>`).join(""):"Your bag is empty.";document.getElementById("cartTotal").textContent="Total: Rs. "+money(cart.reduce((s,p)=>s+Number(p.price),0));document.getElementById("count").textContent=cart.length}
+function removeCart(i){cart.splice(i,1);updateCart()}
+function sendWhatsApp(items){let total=items.reduce((s,p)=>s+Number(p.price),0);let lines=items.map(p=>`- ${p.name} | Age ${p.age||"4 Years to 7 Years"} | Rs. ${p.price} (was Rs. ${p.old||2300})`);let msg=`Assalam-o-Alaikum! I want to order from BISMILLAH Kids Wear.\n\n${lines.join("\n")}\n\nTotal: Rs. ${total}\nPlease confirm my order. Kindly arrange home delivery.`;window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank")}
+function buyNow(id){let p=products.find(x=>x.id===id);if(p)sendWhatsApp([p])}
+function orderCart(){if(!cart.length){alert("Your cart is empty.");return}sendWhatsApp(cart)}
+function hidePanels(){document.getElementById("cartPanel").style.display="none";document.getElementById("adminPanel").style.display="none"}
+function showCart(){hidePanels();let el=document.getElementById("cartPanel");el.style.display="block";updateCart();el.scrollIntoView({behavior:"smooth"})}
+function showAdmin(){hidePanels();let el=document.getElementById("adminPanel");el.style.display="block";el.scrollIntoView({behavior:"smooth"})}
+function loginAdmin(){if(document.getElementById("adminPass").value==="1234"){document.getElementById("loginBox").style.display="none";document.getElementById("dashboard").style.display="block";renderAdmin()}else alert("Incorrect password.")}
+function logoutAdmin(){document.getElementById("dashboard").style.display="none";document.getElementById("loginBox").style.display="block";document.getElementById("adminPass").value=""}
+function resetForm(){editingId=null;["newName","newImage"].forEach(id=>document.getElementById(id).value="");document.getElementById("newCat").value="Girls";document.getElementById("newPrice").value=2000;document.getElementById("newOld").value=2300;document.getElementById("newAge").value="4 Years to 7 Years";document.getElementById("newEmoji").value="👕";document.getElementById("newTone").value="blue"}
+function saveProduct(){let name=document.getElementById("newName").value.trim();if(!name)return alert("Enter product name.");let item={id:editingId||Date.now(),name,cat:document.getElementById("newCat").value,price:Number(document.getElementById("newPrice").value)||0,old:Number(document.getElementById("newOld").value)||0,age:document.getElementById("newAge").value.trim(),image:document.getElementById("newImage").value.trim(),emoji:document.getElementById("newEmoji").value.trim()||"👕",tone:document.getElementById("newTone").value};if(editingId){products=products.map(p=>p.id===editingId?item:p)}else products.push(item);persist();render();renderAdmin();resetForm()}
+function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;editingId=id;document.getElementById("newName").value=p.name;document.getElementById("newCat").value=p.cat;document.getElementById("newPrice").value=p.price;document.getElementById("newOld").value=p.old;document.getElementById("newAge").value=p.age||"";document.getElementById("newImage").value=p.image||"";document.getElementById("newEmoji").value=p.emoji||"👕";document.getElementById("newTone").value=p.tone||"blue";document.querySelector("#adminPanel").scrollIntoView({behavior:"smooth"})}
+function deleteProduct(id){if(!confirm("Delete this product?"))return;products=products.filter(p=>p.id!==id);persist();render();renderAdmin()}
+function renderAdmin(){document.getElementById("adminList").innerHTML="<h3>Manage products</h3>"+products.map(p=>`<div class="admin-row"><span><b>${esc(p.name)}</b><br><small>${esc(p.cat)} · Rs. ${money(p.price)}</small></span><button class="tiny edit" onclick="editProduct(${p.id})">Edit</button><button class="tiny del" onclick="deleteProduct(${p.id})">Delete</button></div>`).join("")}
+render();updateCart();
+</script>
+</body></html>
