@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -96,6 +97,14 @@ footer strong{font:700 21px Georgia,serif}footer p{color:#c9c4d1;font-size:11px;
 .detailinfo p{font-size:13px;line-height:1.8;color:#696579;white-space:pre-line}
 .detailinfo .price{display:block;margin:14px 0}
 .policy{max-width:850px;margin:30px auto;padding:25px;line-height:1.8;white-space:pre-line}
+
+/* Search and tracking */
+.search-wrap{max-width:620px;margin:0 auto 22px}
+.search-wrap input{width:100%;padding:15px 18px;border:1px solid var(--line);border-radius:30px;font-size:13px;outline:none;box-shadow:0 5px 20px #26364b0a}
+.search-wrap input:focus{border-color:var(--rose)}
+.track-result{margin-top:18px;padding:15px;border-radius:14px;background:#f7f4f5;font-size:13px;line-height:1.8}
+.track-result strong{color:var(--ink)}
+.track-status{display:inline-block;background:#e4f4e7;color:#246b36;padding:6px 12px;border-radius:20px;font-weight:800;font-size:12px}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero{min-height:400px}.visual{height:230px}}
 @media(max-width:560px){
 header{padding:12px 4%}.brand{font-size:18px}.brand small{font-size:8px;letter-spacing:2px}
@@ -137,8 +146,26 @@ header{padding:12px 4%}.brand{font-size:18px}.brand small{font-size:8px;letter-s
 
 <section id="shop">
 <div class="heading"><small>SHOP THE LOOK</small><h2>Our Kids Collection</h2><p>Find a little something special ✨</p></div>
+
+<div class="search-wrap">
+<input id="productSearch" type="search" placeholder="🔍 Search products by name..." oninput="applyProductFilters()">
+</div>
+
 <div class="filters" id="filters"><button class="active" onclick="filterProducts('All',this)">All Designs</button></div>
 <div class="grid" id="products"><p>Loading products...</p></div>
+</section>
+
+<section class="panel" id="trackingPanel">
+<h2>Track Your Order 📦</h2>
+<p class="sub">Enter your Order ID and the phone number used when placing your order.</p>
+<div class="fieldgrid">
+<div class="field"><label for="trackOrderId">Order ID</label><input id="trackOrderId" type="number" min="1" placeholder="Example: 1"></div>
+<div class="field"><label for="trackPhone">Phone Number</label><input id="trackPhone" type="tel" placeholder="03XXXXXXXXX"></div>
+</div>
+<div class="admin-actions">
+<button class="btn" id="trackBtn" onclick="trackOrder()">TRACK ORDER</button>
+</div>
+<div id="trackingResult"></div>
 </section>
 
 <section class="panel" id="cartPanel">
@@ -191,6 +218,7 @@ const SUPABASE_KEY="sb_publishable_teOOxUn040UM4FkQ2s2mJw_R1IcpW1I";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const DEFAULT_WA="923112226943";
 let WA=DEFAULT_WA,products=[],cart=[],settings={},activeProduct=null,activeGallery=[],deliveryCharge=0,freeLimit=0,currency="Rs.";
+let activeCategory="All";
 const $=id=>document.getElementById(id);
 
 function money(n){return Number(n||0).toLocaleString("en-PK")}
@@ -240,6 +268,8 @@ const {data,error}=await db.from("products").select("*").order("id");
 if(error){console.error(error);$("products").innerHTML="<p>Products could not load. Please refresh later.</p>";return}
 products=(data||[]).map(fromRow);render();updateCart();
 }
+
+/* Product search + category filter */
 function render(items=products){
 $("products").innerHTML=items.map(p=>`
 <article class="card" onclick="openDetails(${Number(p.id)})">
@@ -254,11 +284,22 @@ ${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.style.d
 <div class="actions">
 <button class="btn" onclick="event.stopPropagation();addCart(${Number(p.id)})" ${p.stock<=0?"disabled":""}>Add to Bag</button>
 <button class="outline" onclick="event.stopPropagation();buyNow(${Number(p.id)})" ${p.stock<=0?"disabled":""}>Buy Now</button>
-</div></div></article>`).join("")||"<p>No products in this category yet.</p>";
+</div></div></article>`).join("")||"<p>No matching products found.</p>";
+}
+function applyProductFilters(){
+let query=$("productSearch").value.trim().toLowerCase();
+let filtered=products.filter(p=>{
+let categoryMatch=activeCategory==="All"||p.cat===activeCategory;
+let searchMatch=p.name.toLowerCase().includes(query);
+return categoryMatch&&searchMatch;
+});
+render(filtered);
 }
 function filterProducts(cat,btn){
-document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
-render(cat==="All"?products:products.filter(p=>p.cat===cat));
+activeCategory=cat;
+document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+applyProductFilters();
 }
 function scrollShop(){$("shop").scrollIntoView({behavior:"smooth"})}
 function addCart(id){
@@ -274,7 +315,11 @@ $("count").textContent=cart.length;
 function removeCart(i){cart.splice(i,1);updateCart()}
 function buyNow(id){let p=products.find(x=>String(x.id)===String(id));if(!p||p.stock<=0)return alert("This product is out of stock.");cart=[p];updateCart();openCheckout()}
 function orderCart(){if(!cart.length)return alert("Your cart is empty.");openCheckout()}
-function hidePanels(){$("cartPanel").style.display="none";$("checkoutPanel").style.display="none"}
+function hidePanels(){
+$("cartPanel").style.display="none";
+$("checkoutPanel").style.display="none";
+$("trackingPanel").style.display="none";
+}
 function showCart(){hidePanels();$("cartPanel").style.display="block";updateCart();$("cartPanel").scrollIntoView({behavior:"smooth"})}
 function totals(){
 let subtotal=cart.reduce((s,p)=>s+Number(p.price),0);
@@ -308,6 +353,78 @@ cart=[];updateCart();msg.textContent="Your order has been saved! Opening WhatsAp
 window.location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(message);
 }catch(e){console.error(e);msg.textContent="Order failed: "+(e.message||"Please try again.");btn.disabled=false;btn.textContent="PLACE ORDER"}
 }
+
+/* Customer order tracking */
+function showTracking(){
+hidePanels();
+$("trackingPanel").style.display="block";
+$("trackingResult").innerHTML="";
+$("trackingPanel").scrollIntoView({behavior:"smooth"});
+}
+async function trackOrder(){
+const orderId=$("trackOrderId").value.trim();
+const phone=$("trackPhone").value.trim();
+const result=$("trackingResult");
+const btn=$("trackBtn");
+
+if(!orderId||!phone){
+result.innerHTML='<div class="track-result">Please enter both your Order ID and phone number.</div>';
+return;
+}
+if(!/^\d+$/.test(orderId)){
+result.innerHTML='<div class="track-result">Please enter a valid Order ID.</div>';
+return;
+}
+if(phone.replace(/\D/g,"").length<10){
+result.innerHTML='<div class="track-result">Please enter a valid phone number.</div>';
+return;
+}
+
+btn.disabled=true;
+btn.textContent="CHECKING...";
+result.innerHTML='<div class="track-result">Checking your order...</div>';
+
+try{
+const {data,error}=await db.rpc("track_order",{
+p_order_id:orderId,
+p_phone:phone
+});
+if(error)throw error;
+
+if(!data||!data.length){
+result.innerHTML='<div class="track-result">No order found. Please check your Order ID and phone number.</div>';
+return;
+}
+
+const order=data[0];
+let items=[];
+try{
+items=Array.isArray(order.items)?order.items:JSON.parse(order.items||"[]");
+}catch(e){items=[]}
+
+const itemHtml=items.map(item=>
+`<div>${esc(item.name||"Item")} × ${Number(item.quantity||1)} — ${esc(currency)} ${money(item.price)}</div>`
+).join("");
+
+const date=order.created_at?new Date(order.created_at).toLocaleString("en-PK"):"";
+
+result.innerHTML=`
+<div class="track-result">
+<div><strong>Order #${esc(order.order_id)}</strong></div>
+<div style="margin:10px 0"><span class="track-status">${esc(order.status||"Pending")}</span></div>
+${date?`<div><strong>Order Date:</strong> ${esc(date)}</div>`:""}
+<div style="margin-top:12px"><strong>Order Items:</strong>${itemHtml||"<div>Order details unavailable.</div>"}</div>
+<div style="margin-top:12px"><strong>Total:</strong> ${esc(currency)} ${money(order.total)}</div>
+</div>`;
+}catch(e){
+console.error("Tracking error:",e);
+result.innerHTML='<div class="track-result">Unable to check your order right now. Please try again later.</div>';
+}finally{
+btn.disabled=false;
+btn.textContent="TRACK ORDER";
+}
+}
+
 function openDetails(id){
 const p=products.find(x=>String(x.id)===String(id));if(!p)return;
 activeProduct=p;activeGallery=p.gallery.length?p.gallery:(p.image?[p.image]:[]);
