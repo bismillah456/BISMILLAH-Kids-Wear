@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -97,8 +97,6 @@ footer strong{font:700 21px Georgia,serif}footer p{color:#c9c4d1;font-size:11px;
 .detailinfo p{font-size:13px;line-height:1.8;color:#696579;white-space:pre-line}
 .detailinfo .price{display:block;margin:14px 0}
 .policy{max-width:850px;margin:30px auto;padding:25px;line-height:1.8;white-space:pre-line}
-
-/* Search and tracking */
 .search-wrap{max-width:620px;margin:0 auto 22px}
 .search-wrap input{width:100%;padding:15px 18px;border:1px solid var(--line);border-radius:30px;font-size:13px;outline:none;box-shadow:0 5px 20px #26364b0a}
 .search-wrap input:focus{border-color:var(--rose)}
@@ -124,7 +122,11 @@ header{padding:12px 4%}.brand{font-size:18px}.brand small{font-size:8px;letter-s
 <div class="announcement" id="announcement">✦ LITTLE FASHION · BIG SMILES · SPECIAL PRICES ✦</div>
 <header>
 <div class="brand"><img id="storeLogo" class="hidden" alt="Store logo"><div><span id="storeName">BISMILLAH</span><small id="storeTagline">K I D S &nbsp; W E A R</small></div></div>
-<nav><button class="btn soft" onclick="scrollShop()">Shop</button><button class="btn soft" onclick="showCart()">Cart (<span id="count">0</span>)</button></nav>
+<nav>
+<button class="btn soft" onclick="scrollShop()">Shop</button>
+<button class="btn soft" onclick="showTracking()">Track Order</button>
+<button class="btn soft" onclick="showCart()">Cart (<span id="count">0</span>)</button>
+</nav>
 </header>
 
 <section class="hero" id="hero">
@@ -146,11 +148,9 @@ header{padding:12px 4%}.brand{font-size:18px}.brand small{font-size:8px;letter-s
 
 <section id="shop">
 <div class="heading"><small>SHOP THE LOOK</small><h2>Our Kids Collection</h2><p>Find a little something special ✨</p></div>
-
 <div class="search-wrap">
 <input id="productSearch" type="search" placeholder="🔍 Search products by name..." oninput="applyProductFilters()">
 </div>
-
 <div class="filters" id="filters"><button class="active" onclick="filterProducts('All',this)">All Designs</button></div>
 <div class="grid" id="products"><p>Loading products...</p></div>
 </section>
@@ -268,8 +268,6 @@ const {data,error}=await db.from("products").select("*").order("id");
 if(error){console.error(error);$("products").innerHTML="<p>Products could not load. Please refresh later.</p>";return}
 products=(data||[]).map(fromRow);render();updateCart();
 }
-
-/* Product search + category filter */
 function render(items=products){
 $("products").innerHTML=items.map(p=>`
 <article class="card" onclick="openDetails(${Number(p.id)})">
@@ -345,16 +343,16 @@ const orderItems=cart.map(p=>({product_id:p.id,name:p.name,price:Number(p.price)
 if(t.shipping>0)orderItems.push({name:"Delivery Charges",price:t.shipping,quantity:1});
 btn.disabled=true;btn.textContent="PLEASE WAIT...";msg.textContent="Saving your order...";
 try{
-const {error}=await db.from("orders").insert([{customer_name:name,customer_phone:phone,customer_address:address,items:orderItems,total:t.total,status:"Pending"}]);
+const {data,error}=await db.from("orders").insert([{customer_name:name,customer_phone:phone,customer_address:address,items:orderItems,total:t.total,status:"Pending"}]).select("id").single();
 if(error)throw error;
+const orderId=data.id;
 const lines=cart.map(p=>"- "+p.name+" | "+currency+" "+money(p.price));
-const message="Assalam-o-Alaikum! My order from "+(settings.store_name||"BISMILLAH Kids Wear")+".\n\nName: "+name+"\nPhone: "+phone+"\nAddress: "+address+"\n\nOrder Details:\n"+lines.join("\n")+"\nDelivery: "+currency+" "+money(t.shipping)+"\nTotal: "+currency+" "+money(t.total)+"\n\nPlease confirm my order.";
-cart=[];updateCart();msg.textContent="Your order has been saved! Opening WhatsApp...";
+const message="Assalam-o-Alaikum! My order from "+(settings.store_name||"BISMILLAH Kids Wear")+".\n\nOrder ID: #"+orderId+"\nName: "+name+"\nPhone: "+phone+"\nAddress: "+address+"\n\nOrder Details:\n"+lines.join("\n")+"\nDelivery: "+currency+" "+money(t.shipping)+"\nTotal: "+currency+" "+money(t.total)+"\n\nPlease confirm my order.";
+cart=[];updateCart();
+msg.textContent="Your order has been saved! Your Order ID is #"+orderId+". Opening WhatsApp...";
 window.location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(message);
 }catch(e){console.error(e);msg.textContent="Order failed: "+(e.message||"Please try again.");btn.disabled=false;btn.textContent="PLACE ORDER"}
 }
-
-/* Customer order tracking */
 function showTracking(){
 hidePanels();
 $("trackingPanel").style.display="block";
@@ -366,7 +364,6 @@ const orderId=$("trackOrderId").value.trim();
 const phone=$("trackPhone").value.trim();
 const result=$("trackingResult");
 const btn=$("trackBtn");
-
 if(!orderId||!phone){
 result.innerHTML='<div class="track-result">Please enter both your Order ID and phone number.</div>';
 return;
@@ -379,35 +376,21 @@ if(phone.replace(/\D/g,"").length<10){
 result.innerHTML='<div class="track-result">Please enter a valid phone number.</div>';
 return;
 }
-
 btn.disabled=true;
 btn.textContent="CHECKING...";
 result.innerHTML='<div class="track-result">Checking your order...</div>';
-
 try{
-const {data,error}=await db.rpc("track_order",{
-p_order_id:orderId,
-p_phone:phone
-});
+const {data,error}=await db.rpc("track_order",{p_order_id:orderId,p_phone:phone});
 if(error)throw error;
-
 if(!data||!data.length){
 result.innerHTML='<div class="track-result">No order found. Please check your Order ID and phone number.</div>';
 return;
 }
-
 const order=data[0];
 let items=[];
-try{
-items=Array.isArray(order.items)?order.items:JSON.parse(order.items||"[]");
-}catch(e){items=[]}
-
-const itemHtml=items.map(item=>
-`<div>${esc(item.name||"Item")} × ${Number(item.quantity||1)} — ${esc(currency)} ${money(item.price)}</div>`
-).join("");
-
+try{items=Array.isArray(order.items)?order.items:JSON.parse(order.items||"[]")}catch(e){items=[]}
+const itemHtml=items.map(item=>`<div>${esc(item.name||"Item")} × ${Number(item.quantity||1)} — ${esc(currency)} ${money(item.price)}</div>`).join("");
 const date=order.created_at?new Date(order.created_at).toLocaleString("en-PK"):"";
-
 result.innerHTML=`
 <div class="track-result">
 <div><strong>Order #${esc(order.order_id)}</strong></div>
@@ -424,7 +407,6 @@ btn.disabled=false;
 btn.textContent="TRACK ORDER";
 }
 }
-
 function openDetails(id){
 const p=products.find(x=>String(x.id)===String(id));if(!p)return;
 activeProduct=p;activeGallery=p.gallery.length?p.gallery:(p.image?[p.image]:[]);
@@ -455,3 +437,4 @@ function closePolicy(){$("policyModal").style.display="none";document.body.style
 </script>
 </body>
 </html>
+```
