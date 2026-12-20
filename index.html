@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,119 +9,478 @@
 <meta id="seoDescription" name="description" content="Discover adorable everyday looks and special outfits for your little ones at BISMILLAH Kids Wear.">
 <meta id="seoKeywords" name="keywords" content="kids wear, kids clothing, girls dresses, boys clothes, Pakistan">
 <link id="faviconLink" rel="icon" href="">
+
 <style>
-:root{--ink:#26364b;--muted:#748091;--pink:#f4c8bd;--rose:#d97863;--cream:#fffaf4;--lav:#eaf1f7;--line:#e9e5df;--gold:#d8b879;--shadow:0 18px 50px #26364b14}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:Inter,Arial,sans-serif}
-button,input,select{font:inherit}button{cursor:pointer;border:0}
-.announcement{background:var(--ink);color:#fff;text-align:center;padding:10px 14px;font-size:11px;letter-spacing:1.5px;font-weight:700}
-header{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:13px clamp(16px,5vw,76px);display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{font-family:Georgia,serif;font-size:23px;font-weight:700;letter-spacing:1px;display:flex;align-items:center;gap:10px}
-.brand small{display:block;font:700 9px Arial;letter-spacing:4px;color:var(--rose);margin-top:4px}
-.brand img{width:48px;height:48px;object-fit:contain;border-radius:10px}
+:root{
+--ink:#26364b;
+--muted:#748091;
+--pink:#f4c8bd;
+--rose:#d97863;
+--cream:#fffaf4;
+--lav:#eaf1f7;
+--line:#e9e5df;
+--gold:#d8b879;
+--shadow:0 18px 50px #26364b14
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:Inter,Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
+
+.announcement{
+background:var(--ink);
+color:#fff;
+text-align:center;
+padding:10px 14px;
+font-size:11px;
+letter-spacing:1.5px;
+font-weight:700
+}
+header{
+position:sticky;
+top:0;
+z-index:20;
+background:#ffffffed;
+backdrop-filter:blur(14px);
+border-bottom:1px solid var(--line);
+padding:13px clamp(16px,5vw,76px);
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:18px
+}
+.brand{
+font-family:Georgia,serif;
+font-size:23px;
+font-weight:700;
+letter-spacing:1px;
+display:flex;
+align-items:center;
+gap:10px
+}
+.brand small{
+display:block;
+font:700 9px Arial;
+letter-spacing:4px;
+color:var(--rose);
+margin-top:4px
+}
+.brand img{
+width:48px;
+height:48px;
+object-fit:contain;
+border-radius:10px
+}
 nav{display:flex;align-items:center;gap:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 18px;border-radius:30px;background:var(--ink);color:white;font-weight:700;font-size:12px;transition:.2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px #24223825}
-.btn.soft{background:#fff1f4;color:#8d4b61}.btn.gold{background:var(--gold);color:#30263a}
-.iconbtn{background:#fff1f4;color:var(--ink);padding:11px 14px;border-radius:30px;font-weight:700}
-.hero{width:min(1320px,92%);margin:28px auto 44px;min-height:490px;border-radius:30px;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;background:linear-gradient(120deg,#fff8ed,#eaf1f7 58%,#fce9e2);position:relative;padding:clamp(28px,6vw,82px);background-size:cover;background-position:center}
-.hero:after{content:"";position:absolute;width:330px;height:330px;border-radius:50%;background:#ffffff66;right:10%;top:-190px;pointer-events:none}
-.eyebrow{font-size:10px;letter-spacing:3px;color:#a45c75;font-weight:800;text-transform:uppercase}
-.hero h1{font:700 clamp(42px,6vw,76px)/.98 Georgia,serif;letter-spacing:-2px;margin:18px 0}
-.hero h1 em{color:var(--rose);font-weight:400}
-.hero p{max-width:470px;line-height:1.8;color:#696579;font-size:14px;margin-bottom:25px}
-.hero-art{display:flex;align-items:center;justify-content:center;position:relative;min-height:300px}
-.hero-circle{width:min(330px,80%);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#fffdf8,#f3ddd3);box-shadow:0 25px 55px #8f63721c;display:flex;align-items:center;justify-content:center;font-size:clamp(110px,16vw,180px);transform:rotate(-7deg);animation:float 4s ease-in-out infinite}
-.float-tag{position:absolute;background:#fff;padding:13px 17px;border-radius:15px;box-shadow:var(--shadow);font-size:11px;font-weight:800}
-.tag1{top:12%;right:2%}.tag2{bottom:10%;left:0}
-@keyframes float{50%{transform:translateY(-12px) rotate(-3deg)}}
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:7px;
+padding:12px 18px;
+border-radius:30px;
+background:var(--ink);
+color:white;
+font-weight:700;
+font-size:12px;
+transition:.2s
+}
+.btn:hover{
+transform:translateY(-2px);
+box-shadow:0 8px 18px #24223825
+}
+.btn.soft{background:#fff1f4;color:#8d4b61}
+.btn.gold{background:var(--gold);color:#30263a}
+.iconbtn{
+background:#fff1f4;
+color:var(--ink);
+padding:11px 14px;
+border-radius:30px;
+font-weight:700
+}
+
+/* CLEAN HOMEPAGE BANNER */
+.hero{
+width:min(1320px,92%);
+height:clamp(220px,42vw,560px);
+margin:28px auto 44px;
+border-radius:24px;
+overflow:hidden;
+background-color:#fff8f5;
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+display:block;
+padding:0
+}
+
 .wrap{width:min(1200px,92%);margin:auto}
-.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:65px}
-.perk{border:1px solid var(--line);border-radius:17px;padding:20px;text-align:center;background:#fffaf9;font-size:12px;font-weight:700}
+.perks{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+margin-bottom:65px
+}
+.perk{
+border:1px solid var(--line);
+border-radius:17px;
+padding:20px;
+text-align:center;
+background:#fffaf9;
+font-size:12px;
+font-weight:700
+}
 .perk b{display:block;font-size:23px;margin-bottom:8px}
 .heading{text-align:center;margin:0 auto 27px}
-.heading small{font-size:10px;letter-spacing:3px;color:var(--rose);font-weight:800}
-.heading h2{font:700 clamp(28px,4vw,42px) Georgia,serif;margin:9px 0}
+.heading small{
+font-size:10px;
+letter-spacing:3px;
+color:var(--rose);
+font-weight:800
+}
+.heading h2{
+font:700 clamp(28px,4vw,42px) Georgia,serif;
+margin:9px 0
+}
 .heading p{color:var(--muted);font-size:13px}
-.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 25px}
-.filters button{padding:10px 17px;border-radius:30px;background:#f7f4f5;color:#696579;font-size:11px;font-weight:700}
+.filters{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:8px;
+margin:0 0 25px
+}
+.filters button{
+padding:10px 17px;
+border-radius:30px;
+background:#f7f4f5;
+color:#696579;
+font-size:11px;
+font-weight:700
+}
 .filters button.active{background:var(--ink);color:white}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:white;transition:.25s;cursor:pointer}
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px
+}
+.card{
+border:1px solid var(--line);
+border-radius:20px;
+overflow:hidden;
+background:white;
+transition:.25s;
+cursor:pointer
+}
 .card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
-.visual{height:280px;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#eaf1f7,#fff5ed);overflow:hidden}
+.visual{
+height:280px;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(145deg,#eaf1f7,#fff5ed);
+overflow:hidden
+}
 .visual.yellow{background:linear-gradient(145deg,#fff1d7,#eaf1f7)}
 .visual.pink{background:linear-gradient(145deg,#f9e5df,#e9eef7)}
 .visual.dark{background:linear-gradient(145deg,#e8edf2,#f7e8e1)}
 .visual img{width:100%;height:100%;object-fit:cover}
-.garment{font-size:112px;filter:drop-shadow(0 16px 12px #24223818);transition:.3s}
+.garment{
+font-size:112px;
+filter:drop-shadow(0 16px 12px #24223818);
+transition:.3s
+}
 .card:hover .garment{transform:scale(1.08) rotate(-4deg)}
-.pill{position:absolute;top:14px;left:14px;background:#ffffffdf;border-radius:30px;padding:7px 10px;font-size:9px;letter-spacing:1px;font-weight:800}
-.sale{position:absolute;right:14px;top:14px;background:var(--rose);color:#fff;border-radius:30px;padding:7px 10px;font-size:9px;font-weight:800}
-.details{padding:17px}.details h3{font:700 17px Georgia,serif;margin:0 0 8px}
+.pill{
+position:absolute;
+top:14px;
+left:14px;
+background:#ffffffdf;
+border-radius:30px;
+padding:7px 10px;
+font-size:9px;
+letter-spacing:1px;
+font-weight:800
+}
+.sale{
+position:absolute;
+right:14px;
+top:14px;
+background:var(--rose);
+color:#fff;
+border-radius:30px;
+padding:7px 10px;
+font-size:9px;
+font-weight:800
+}
+.details{padding:17px}
+.details h3{font:700 17px Georgia,serif;margin:0 0 8px}
 .meta{font-size:11px;color:var(--muted);margin-bottom:13px}
-.old{font-size:12px;color:#aaa;text-decoration:line-through;margin-right:7px}
+.old{
+font-size:12px;
+color:#aaa;
+text-decoration:line-through;
+margin-right:7px
+}
 .price{font-size:19px;font-weight:800;color:#b55373}
 .saving{font-size:10px;color:#a45c75;margin-top:5px;font-weight:700}
-.actions{display:flex;gap:8px;margin-top:16px}.actions button{flex:1;padding:11px 7px;font-size:11px}
-.actions .outline{background:white;color:var(--ink);border:1px solid var(--line);border-radius:30px;font-weight:700}
-.about{margin:70px 0 55px;border-radius:25px;text-align:center;padding:42px 22px;background:linear-gradient(110deg,#fff1dc,#f8e5df,#eaf1f7)}
+.actions{display:flex;gap:8px;margin-top:16px}
+.actions button{flex:1;padding:11px 7px;font-size:11px}
+.actions .outline{
+background:white;
+color:var(--ink);
+border:1px solid var(--line);
+border-radius:30px;
+font-weight:700
+}
+.about{
+margin:70px 0 55px;
+border-radius:25px;
+text-align:center;
+padding:42px 22px;
+background:linear-gradient(110deg,#fff1dc,#f8e5df,#eaf1f7)
+}
 .about h2{font:700 32px Georgia,serif;margin:0 0 12px}
-.about p{max-width:680px;margin:auto;color:#696579;line-height:1.8;font-size:13px}
-footer{background:var(--ink);color:white;text-align:center;padding:35px 15px}
-footer strong{font:700 21px Georgia,serif}footer p{color:#c9c4d1;font-size:11px;line-height:1.7}
-.social{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:15px}
+.about p{
+max-width:680px;
+margin:auto;
+color:#696579;
+line-height:1.8;
+font-size:13px
+}
+footer{
+background:var(--ink);
+color:white;
+text-align:center;
+padding:35px 15px
+}
+footer strong{font:700 21px Georgia,serif}
+footer p{color:#c9c4d1;font-size:11px;line-height:1.7}
+.social{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+margin-top:15px
+}
 .social a{color:#fff;text-decoration:none;font-size:12px}
-.panel{display:none;margin:28px 0 45px;padding:24px;border:1px solid var(--line);border-radius:22px;background:#fffdfd;box-shadow:var(--shadow)}
+.panel{
+display:none;
+margin:28px 0 45px;
+padding:24px;
+border:1px solid var(--line);
+border-radius:22px;
+background:#fffdfd;
+box-shadow:var(--shadow)
+}
 .panel h2{font:700 27px Georgia,serif;margin:0 0 7px}
-.sub{color:var(--muted);font-size:12px;margin:0 0 20px;line-height:1.6}
-.fieldgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.sub{
+color:var(--muted);
+font-size:12px;
+margin:0 0 20px;
+line-height:1.6
+}
+.fieldgrid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px
+}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:11px;font-weight:800;color:#5f5a6d}
-.field input{width:100%;padding:12px;border:1px solid #e8e1e4;border-radius:11px;background:#fff;font-size:13px;outline:none}
+.field input{
+width:100%;
+padding:12px;
+border:1px solid #e8e1e4;
+border-radius:11px;
+background:#fff;
+font-size:13px;
+outline:none
+}
 .field input:focus{border-color:var(--rose)}
 .admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.notice{background:#fff5df;color:#735b2e;padding:12px;border-radius:12px;font-size:11px;line-height:1.6;margin-top:16px}
-.cartline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
-.cartline button{background:#fff0f2;color:#a44862;border-radius:20px;padding:7px 10px;font-size:10px}
+.notice{
+background:#fff5df;
+color:#735b2e;
+padding:12px;
+border-radius:12px;
+font-size:11px;
+line-height:1.6;
+margin-top:16px
+}
+.cartline{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+padding:12px 0;
+border-bottom:1px solid var(--line);
+font-size:12px
+}
+.cartline button{
+background:#fff0f2;
+color:#a44862;
+border-radius:20px;
+padding:7px 10px;
+font-size:10px
+}
 #checkoutMsg{margin-top:14px;line-height:1.6}
-.modal{display:none;position:fixed;inset:0;background:#172235a8;z-index:100;overflow:auto;padding:20px}
-.modalbox{max-width:850px;margin:30px auto;background:white;border-radius:22px;padding:20px;position:relative}
-.close{position:absolute;right:14px;top:12px;border-radius:50%;width:38px;height:38px;background:#fff0f2;color:#563b4b;font-size:22px;z-index:2}
-.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-top:25px}
-.detailmain{width:100%;height:390px;object-fit:contain;background:#f7f3f2;border-radius:16px}
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:#172235a8;
+z-index:100;
+overflow:auto;
+padding:20px
+}
+.modalbox{
+max-width:850px;
+margin:30px auto;
+background:white;
+border-radius:22px;
+padding:20px;
+position:relative
+}
+.close{
+position:absolute;
+right:14px;
+top:12px;
+border-radius:50%;
+width:38px;
+height:38px;
+background:#fff0f2;
+color:#563b4b;
+font-size:22px;
+z-index:2
+}
+.detailgrid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:22px;
+padding-top:25px
+}
+.detailmain{
+width:100%;
+height:390px;
+object-fit:contain;
+background:#f7f3f2;
+border-radius:16px
+}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.thumbs img{width:65px;height:65px;object-fit:cover;border-radius:10px;border:2px solid transparent;cursor:pointer}
+.thumbs img{
+width:65px;
+height:65px;
+object-fit:cover;
+border-radius:10px;
+border:2px solid transparent;
+cursor:pointer
+}
 .thumbs img.active{border-color:var(--rose)}
 .detailinfo{padding:12px 5px}
 .detailinfo h2{font:700 30px Georgia,serif;margin:8px 0}
-.detailinfo p{font-size:13px;line-height:1.8;color:#696579;white-space:pre-line}
+.detailinfo p{
+font-size:13px;
+line-height:1.8;
+color:#696579;
+white-space:pre-line
+}
 .detailinfo .price{display:block;margin:14px 0}
-.policy{max-width:850px;margin:30px auto;padding:25px;line-height:1.8;white-space:pre-line}
+.policy{
+max-width:850px;
+margin:30px auto;
+padding:25px;
+line-height:1.8;
+white-space:pre-line
+}
 .search-wrap{max-width:620px;margin:0 auto 22px}
-.search-wrap input{width:100%;padding:15px 18px;border:1px solid var(--line);border-radius:30px;font-size:13px;outline:none;box-shadow:0 5px 20px #26364b0a}
+.search-wrap input{
+width:100%;
+padding:15px 18px;
+border:1px solid var(--line);
+border-radius:30px;
+font-size:13px;
+outline:none;
+box-shadow:0 5px 20px #26364b0a
+}
 .search-wrap input:focus{border-color:var(--rose)}
-.track-result{margin-top:18px;padding:15px;border-radius:14px;background:#f7f4f5;font-size:13px;line-height:1.8}
+.track-result{
+margin-top:18px;
+padding:15px;
+border-radius:14px;
+background:#f7f4f5;
+font-size:13px;
+line-height:1.8
+}
 .track-result strong{color:var(--ink)}
-.track-status{display:inline-block;background:#e4f4e7;color:#246b36;padding:6px 12px;border-radius:20px;font-weight:800;font-size:12px}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero{min-height:400px}.visual{height:230px}}
+.track-status{
+display:inline-block;
+background:#e4f4e7;
+color:#246b36;
+padding:6px 12px;
+border-radius:20px;
+font-weight:800;
+font-size:12px
+}
+
+@media(max-width:800px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.visual{height:230px}
+}
 @media(max-width:560px){
-header{padding:12px 4%}.brand{font-size:18px}.brand small{font-size:8px;letter-spacing:2px}
-.brand img{width:38px;height:38px}nav{gap:5px}nav .btn{padding:10px 11px;font-size:10px}
-.hero{grid-template-columns:1fr;text-align:center;min-height:0;padding:35px 22px 20px}
-.hero p{margin:0 auto 20px}.hero-art{min-height:230px}.hero-circle{width:210px}
-.tag1{right:0}.tag2{left:0}.perks{grid-template-columns:1fr;gap:9px;margin-bottom:48px}
-.perk{padding:14px}.grid{gap:10px}.visual{height:165px}.garment{font-size:70px}
-.details{padding:11px}.details h3{font-size:14px}.actions{flex-direction:column;gap:6px}
-.actions button{width:100%}.fieldgrid{grid-template-columns:1fr}.panel{padding:17px}
-.about h2{font-size:26px}.modal{padding:8px}.modalbox{margin:15px auto;padding:14px}
-.detailgrid{grid-template-columns:1fr;gap:8px}.detailmain{height:300px}.detailinfo h2{font-size:25px}
+header{padding:12px 4%}
+.brand{font-size:18px}
+.brand small{font-size:8px;letter-spacing:2px}
+.brand img{width:38px;height:38px}
+nav{gap:5px}
+nav .btn{padding:10px 11px;font-size:10px}
+.hero{
+width:94%;
+height:clamp(190px,58vw,300px);
+margin:18px auto 30px;
+border-radius:18px
+}
+.perks{
+grid-template-columns:1fr;
+gap:9px;
+margin-bottom:48px
+}
+.perk{padding:14px}
+.grid{gap:10px}
+.visual{height:165px}
+.garment{font-size:70px}
+.details{padding:11px}
+.details h3{font-size:14px}
+.actions{flex-direction:column;gap:6px}
+.actions button{width:100%}
+.fieldgrid{grid-template-columns:1fr}
+.panel{padding:17px}
+.about h2{font-size:26px}
+.modal{padding:8px}
+.modalbox{margin:15px auto;padding:14px}
+.detailgrid{grid-template-columns:1fr;gap:8px}
+.detailmain{height:300px}
+.detailinfo h2{font-size:25px}
 }
 </style>
 </head>
+
 <body>
-<div class="announcement" id="announcement">✦ LITTLE FASHION · BIG SMILES · SPECIAL PRICES ✦</div>
+
+<div class="announcement" id="announcement">
+✦ LITTLE FASHION · BIG SMILES · SPECIAL PRICES ✦
+</div>
+
 <header>
-<div class="brand"><img id="storeLogo" class="hidden" alt="Store logo"><div><span id="storeName">BISMILLAH</span><small id="storeTagline">K I D S &nbsp; W E A R</small></div></div>
+<div class="brand">
+<img id="storeLogo" class="hidden" alt="Store logo">
+<div>
+<span id="storeName">BISMILLAH</span>
+<small id="storeTagline">K I D S &nbsp; W E A R</small>
+</div>
+</div>
 <nav>
 <button class="btn soft" onclick="scrollShop()">Shop</button>
 <button class="btn soft" onclick="showTracking()">Track Order</button>
@@ -129,17 +488,11 @@ header{padding:12px 4%}.brand{font-size:18px}.brand small{font-size:8px;letter-s
 </nav>
 </header>
 
-<section class="hero" id="hero">
-<div>
-<div class="eyebrow" id="heroEyebrow">A little extra joy in every outfit</div>
-<h1 id="heroHeading">Little Styles,<br><em>Big Smiles!</em></h1>
-<p id="heroText">Discover adorable everyday looks and special outfits for your little ones. Thoughtful styles, cheerful colours and lovely prices.</p>
-<button class="btn" id="heroButton" onclick="scrollShop()">EXPLORE COLLECTION &nbsp; →</button>
-</div>
-<div class="hero-art"><div class="hero-circle">🧸</div><div class="float-tag tag1">♡ Made for little stars</div><div class="float-tag tag2">New looks · Happy kids</div></div>
-</section>
+<!-- ONLY BANNER IMAGE: NO TEXT, NO TEDDY, NO BUTTONS -->
+<section class="hero" id="hero" aria-label="BISMILLAH Kids Wear Banner"></section>
 
 <main class="wrap">
+
 <div class="perks">
 <div class="perk"><b>🎀</b>Lovely kids styles</div>
 <div class="perk"><b>🏷️</b>Special sale prices</div>
@@ -147,20 +500,37 @@ header{padding:12px 4%}.brand{font-size:18px}.brand small{font-size:8px;letter-s
 </div>
 
 <section id="shop">
-<div class="heading"><small>SHOP THE LOOK</small><h2>Our Kids Collection</h2><p>Find a little something special ✨</p></div>
+<div class="heading">
+<small>SHOP THE LOOK</small>
+<h2>Our Kids Collection</h2>
+<p>Find a little something special ✨</p>
+</div>
+
 <div class="search-wrap">
 <input id="productSearch" type="search" placeholder="🔍 Search products by name..." oninput="applyProductFilters()">
 </div>
-<div class="filters" id="filters"><button class="active" onclick="filterProducts('All',this)">All Designs</button></div>
-<div class="grid" id="products"><p>Loading products...</p></div>
+
+<div class="filters" id="filters">
+<button class="active" onclick="filterProducts('All',this)">All Designs</button>
+</div>
+
+<div class="grid" id="products">
+<p>Loading products...</p>
+</div>
 </section>
 
 <section class="panel" id="trackingPanel">
 <h2>Track Your Order 📦</h2>
 <p class="sub">Enter your Order ID and the phone number used when placing your order.</p>
 <div class="fieldgrid">
-<div class="field"><label for="trackOrderId">Order ID</label><input id="trackOrderId" type="number" min="1" placeholder="Example: 1"></div>
-<div class="field"><label for="trackPhone">Phone Number</label><input id="trackPhone" type="tel" placeholder="03XXXXXXXXX"></div>
+<div class="field">
+<label for="trackOrderId">Order ID</label>
+<input id="trackOrderId" type="number" min="1" placeholder="Example: 1">
+</div>
+<div class="field">
+<label for="trackPhone">Phone Number</label>
+<input id="trackPhone" type="tel" placeholder="03XXXXXXXXX">
+</div>
 </div>
 <div class="admin-actions">
 <button class="btn" id="trackBtn" onclick="trackOrder()">TRACK ORDER</button>
@@ -169,236 +539,526 @@ header{padding:12px 4%}.brand{font-size:18px}.brand small{font-size:8px;letter-s
 </section>
 
 <section class="panel" id="cartPanel">
-<h2>Your Shopping Bag 🛍️</h2><p class="sub">Your selected BISMILLAH Kids Wear designs.</p>
+<h2>Your Shopping Bag 🛍️</h2>
+<p class="sub">Your selected BISMILLAH Kids Wear designs.</p>
 <div id="cartItems"></div>
 <h3 id="cartTotal">Total: Rs. 0</h3>
 <button class="btn" onclick="orderCart()">CHECKOUT & ORDER</button>
 </section>
 
 <section class="panel" id="checkoutPanel">
-<h2>Delivery Details 📦</h2><p class="sub">Enter your details to place your order.</p>
+<h2>Delivery Details 📦</h2>
+<p class="sub">Enter your details to place your order.</p>
 <div class="fieldgrid">
-<div class="field"><label for="customerName">Customer Name</label><input id="customerName" type="text" placeholder="Your full name" autocomplete="name"></div>
-<div class="field"><label for="customerPhone">Phone Number</label><input id="customerPhone" type="tel" placeholder="03XXXXXXXXX" autocomplete="tel"></div>
-<div class="field" style="grid-column:1/-1"><label for="customerAddress">Complete Delivery Address</label><input id="customerAddress" type="text" placeholder="House, street, area, city" autocomplete="street-address"></div>
+<div class="field">
+<label for="customerName">Customer Name</label>
+<input id="customerName" type="text" placeholder="Your full name" autocomplete="name">
+</div>
+<div class="field">
+<label for="customerPhone">Phone Number</label>
+<input id="customerPhone" type="tel" placeholder="03XXXXXXXXX" autocomplete="tel">
+</div>
+<div class="field" style="grid-column:1/-1">
+<label for="customerAddress">Complete Delivery Address</label>
+<input id="customerAddress" type="text" placeholder="House, street, area, city" autocomplete="street-address">
+</div>
 </div>
 <h3 id="checkoutTotal">Total: Rs. 0</h3>
 <button class="btn" id="placeOrderBtn" onclick="submitOrder()">PLACE ORDER</button>
 <p id="checkoutMsg" class="sub"></p>
 </section>
 
-<section class="about"><h2 id="aboutHeading">Made for Little Moments 💗</h2><p id="aboutText">Welcome to BISMILLAH Kids Wear — a cheerful collection of outfits for children. Choose your favourite design and place your order directly through WhatsApp.</p></section>
+<section class="about">
+<h2 id="aboutHeading">Made for Little Moments 💗</h2>
+<p id="aboutText">Welcome to BISMILLAH Kids Wear — a cheerful collection of outfits for children. Choose your favourite design and place your order directly through WhatsApp.</p>
+</section>
+
 </main>
 
 <footer>
 <strong id="footerName">BISMILLAH Kids Wear</strong>
 <p id="footerDescription">Little Styles, Big Smiles<br>Thank you for shopping with us ♡</p>
 <div class="social" id="socialLinks"></div>
-<div class="social"><a href="#" onclick="showPolicy('return');return false">Return Policy</a><a href="#" onclick="showPolicy('privacy');return false">Privacy Policy</a><a href="#" onclick="showPolicy('terms');return false">Terms</a></div>
+<div class="social">
+<a href="#" onclick="showPolicy('return');return false">Return Policy</a>
+<a href="#" onclick="showPolicy('privacy');return false">Privacy Policy</a>
+<a href="#" onclick="showPolicy('terms');return false">Terms</a>
+</div>
 </footer>
 
 <div class="modal" id="detailModal" onclick="if(event.target===this)closeDetails()">
 <div class="modalbox">
 <button class="close" onclick="closeDetails()">×</button>
 <div class="detailgrid">
-<div><img id="detailImage" class="detailmain" alt="Product photo"><div id="detailThumbs" class="thumbs"></div></div>
-<div class="detailinfo"><div class="eyebrow" id="detailCategory"></div><h2 id="detailName"></h2><div id="detailPrice"></div><p id="detailDescription"></p><p id="detailStock"></p><button class="btn" id="detailAdd">ADD TO BAG</button><button class="btn soft" id="detailBuy" style="margin-left:6px">BUY NOW</button></div>
+<div>
+<img id="detailImage" class="detailmain" alt="Product photo">
+<div id="detailThumbs" class="thumbs"></div>
+</div>
+<div class="detailinfo">
+<div class="eyebrow" id="detailCategory"></div>
+<h2 id="detailName"></h2>
+<div id="detailPrice"></div>
+<p id="detailDescription"></p>
+<p id="detailStock"></p>
+<button class="btn" id="detailAdd">ADD TO BAG</button>
+<button class="btn soft" id="detailBuy" style="margin-left:6px">BUY NOW</button>
+</div>
 </div>
 </div>
 </div>
 
 <div class="modal" id="policyModal" onclick="if(event.target===this)closePolicy()">
-<div class="modalbox"><button class="close" onclick="closePolicy()">×</button><div class="policy"><h2 id="policyTitle">Store Policy</h2><p id="policyText"></p></div></div>
+<div class="modalbox">
+<button class="close" onclick="closePolicy()">×</button>
+<div class="policy">
+<h2 id="policyTitle">Store Policy</h2>
+<p id="policyText"></p>
+</div>
+</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 const SUPABASE_URL="https://eoivubevrturmebmhqfc.supabase.co";
 const SUPABASE_KEY="sb_publishable_teOOxUn040UM4FkQ2s2mJw_R1IcpW1I";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const DEFAULT_WA="923112226943";
+
 let WA=DEFAULT_WA,products=[],cart=[],settings={},activeProduct=null,activeGallery=[],deliveryCharge=0,freeLimit=0,currency="Rs.";
 let activeCategory="All";
+
 const $=id=>document.getElementById(id);
 
-function money(n){return Number(n||0).toLocaleString("en-PK")}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(n){
+return Number(n||0).toLocaleString("en-PK");
+}
+
+function esc(s){
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+}
+
 function fromRow(r){
 let gallery=Array.isArray(r.gallery_urls)?r.gallery_urls:[];
 let all=[r.image_url,...gallery].filter((v,i,a)=>v&&a.indexOf(v)===i);
-return{id:r.id,name:r.name||"Kids Outfit",cat:r.category||"Girls",price:Number(r.price||0),age:r.description||"",image:r.image_url||"",gallery:all,stock:Number(r.stock||0),emoji:"👕",tone:"blue"};
+return{
+id:r.id,
+name:r.name||"Kids Outfit",
+cat:r.category||"Girls",
+price:Number(r.price||0),
+age:r.description||"",
+image:r.image_url||"",
+gallery:all,
+stock:Number(r.stock||0),
+emoji:"👕",
+tone:"blue"
+};
 }
+
 async function loadSettings(){
 const {data,error}=await db.from("store_settings").select("*").eq("id",1).maybeSingle();
-if(error){console.warn("Store settings:",error.message);return}
+
+if(error){
+console.warn("Store settings:",error.message);
+return;
+}
+
 settings=data||{};
 currency=settings.currency||"Rs.";
 WA=String(settings.whatsapp||DEFAULT_WA).replace(/\D/g,"")||DEFAULT_WA;
-if(settings.store_name){$("storeName").textContent=settings.store_name;$("footerName").textContent=settings.store_name}
-if(settings.tagline)$("storeTagline").textContent=settings.tagline.toUpperCase().split("").join(" ");
-if(settings.logo_url){$("storeLogo").src=settings.logo_url;$("storeLogo").classList.remove("hidden")}
-if(settings.favicon_url)$("faviconLink").href=settings.favicon_url;
-if(settings.seo_title)document.title=settings.seo_title;
-if(settings.seo_description)$("seoDescription").content=settings.seo_description;
-if(settings.seo_keywords)$("seoKeywords").content=settings.seo_keywords;
-if(settings.primary_color)document.documentElement.style.setProperty("--ink",settings.primary_color);
-if(settings.secondary_color){document.documentElement.style.setProperty("--rose",settings.secondary_color);document.documentElement.style.setProperty("--gold",settings.secondary_color)}
-if(settings.banner_image)$("hero").style.backgroundImage=`linear-gradient(120deg,#fff8eddd,#eaf1f7cc),url("${String(settings.banner_image).replace(/["\\]/g,"")}")`;
-if(settings.banner_heading)$("heroHeading").textContent=settings.banner_heading;
-if(settings.banner_subheading)$("heroText").textContent=settings.banner_subheading;
-if(settings.banner_button_text)$("heroButton").textContent=settings.banner_button_text+" →";
-if(settings.description){$("aboutText").textContent=settings.description;$("footerDescription").textContent=settings.description}
+
+if(settings.store_name){
+$("storeName").textContent=settings.store_name;
+$("footerName").textContent=settings.store_name;
+}
+
+if(settings.tagline){
+$("storeTagline").textContent=settings.tagline.toUpperCase().split("").join(" ");
+}
+
+if(settings.logo_url){
+$("storeLogo").src=settings.logo_url;
+$("storeLogo").classList.remove("hidden");
+}
+
+if(settings.favicon_url){
+$("faviconLink").href=settings.favicon_url;
+}
+
+if(settings.seo_title){
+document.title=settings.seo_title;
+}
+
+if(settings.seo_description){
+$("seoDescription").content=settings.seo_description;
+}
+
+if(settings.seo_keywords){
+$("seoKeywords").content=settings.seo_keywords;
+}
+
+if(settings.primary_color){
+document.documentElement.style.setProperty("--ink",settings.primary_color);
+}
+
+if(settings.secondary_color){
+document.documentElement.style.setProperty("--rose",settings.secondary_color);
+document.documentElement.style.setProperty("--gold",settings.secondary_color);
+}
+
+/* Show only the uploaded banner image */
+if(settings.banner_image){
+$("hero").style.backgroundImage=`url("${String(settings.banner_image).replace(/["\\]/g,"")}")`;
+}else{
+$("hero").style.backgroundImage="none";
+}
+
+if(settings.description){
+$("aboutText").textContent=settings.description;
+$("footerDescription").textContent=settings.description;
+}
+
 deliveryCharge=Number(settings.delivery_charges||0);
 freeLimit=Number(settings.free_delivery_limit||0);
+
 renderCategories();
 renderSocial();
 }
+
 function renderCategories(){
 let cats=Array.isArray(settings.categories)?settings.categories:["Girls","Boys","Sets"];
+
 if(!cats.length)cats=["Girls","Boys","Sets"];
-$("filters").innerHTML=`<button class="active" onclick="filterProducts('All',this)">All Designs</button>`+
+
+$("filters").innerHTML=
+`<button class="active" onclick="filterProducts('All',this)">All Designs</button>`+
 cats.map(c=>`<button onclick="filterProducts('${esc(c).replace(/'/g,"&#39;")}',this)">${esc(c)}</button>`).join("");
 }
+
 function renderSocial(){
-let links=[["Facebook",settings.facebook_url],["Instagram",settings.instagram_url],["TikTok",settings.tiktok_url],["YouTube",settings.youtube_url]];
-$("socialLinks").innerHTML=links.filter(x=>x[1]).map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${x[0]}</a>`).join("");
+let links=[
+["Facebook",settings.facebook_url],
+["Instagram",settings.instagram_url],
+["TikTok",settings.tiktok_url],
+["YouTube",settings.youtube_url]
+];
+
+$("socialLinks").innerHTML=links.filter(x=>x[1]).map(x=>
+`<a href="${esc(x[1])}" target="_blank" rel="noopener">${x[0]}</a>`
+).join("");
 }
+
 async function loadProducts(){
 const {data,error}=await db.from("products").select("*").order("id");
-if(error){console.error(error);$("products").innerHTML="<p>Products could not load. Please refresh later.</p>";return}
-products=(data||[]).map(fromRow);render();updateCart();
+
+if(error){
+console.error(error);
+$("products").innerHTML="<p>Products could not load. Please refresh later.</p>";
+return;
 }
+
+products=(data||[]).map(fromRow);
+render();
+updateCart();
+}
+
 function render(items=products){
 $("products").innerHTML=items.map(p=>`
 <article class="card" onclick="openDetails(${Number(p.id)})">
 <div class="visual ${esc(p.tone)}">
 ${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.style.display='none'">`:`<span class="garment">${esc(p.emoji)}</span>`}
-<span class="pill">${esc(p.cat)}</span><span class="sale">SPECIAL PRICE</span>
+<span class="pill">${esc(p.cat)}</span>
+<span class="sale">SPECIAL PRICE</span>
 </div>
 <div class="details">
-<h3>${esc(p.name)}</h3><div class="meta">${esc(p.age||"Kids Wear")} · Stock: ${p.stock}</div>
+<h3>${esc(p.name)}</h3>
+<div class="meta">${esc(p.age||"Kids Wear")} · Stock: ${p.stock}</div>
 <div><span class="price">${esc(currency)} ${money(p.price)}</span></div>
 <div class="saving">${p.stock>0?"Tap to view photos & details":"Currently out of stock"}</div>
 <div class="actions">
 <button class="btn" onclick="event.stopPropagation();addCart(${Number(p.id)})" ${p.stock<=0?"disabled":""}>Add to Bag</button>
 <button class="outline" onclick="event.stopPropagation();buyNow(${Number(p.id)})" ${p.stock<=0?"disabled":""}>Buy Now</button>
-</div></div></article>`).join("")||"<p>No matching products found.</p>";
+</div>
+</div>
+</article>`).join("")||"<p>No matching products found.</p>";
 }
+
 function applyProductFilters(){
 let query=$("productSearch").value.trim().toLowerCase();
+
 let filtered=products.filter(p=>{
 let categoryMatch=activeCategory==="All"||p.cat===activeCategory;
 let searchMatch=p.name.toLowerCase().includes(query);
 return categoryMatch&&searchMatch;
 });
+
 render(filtered);
 }
+
 function filterProducts(cat,btn){
 activeCategory=cat;
 document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
 btn.classList.add("active");
 applyProductFilters();
 }
-function scrollShop(){$("shop").scrollIntoView({behavior:"smooth"})}
-function addCart(id){
-let p=products.find(x=>String(x.id)===String(id));if(!p||p.stock<=0){alert("This product is currently out of stock.");return}
-cart.push(p);updateCart();
+
+function scrollShop(){
+$("shop").scrollIntoView({behavior:"smooth"});
 }
+
+function addCart(id){
+let p=products.find(x=>String(x.id)===String(id));
+
+if(!p||p.stock<=0){
+alert("This product is currently out of stock.");
+return;
+}
+
+cart.push(p);
+updateCart();
+}
+
 function updateCart(){
-$("cartItems").innerHTML=cart.length?cart.map((p,i)=>`<div class="cartline"><span>${esc(p.name)}</span><strong>${esc(currency)} ${money(p.price)}</strong><button onclick="removeCart(${i})">Remove</button></div>`).join(""):"Your bag is empty.";
+$("cartItems").innerHTML=cart.length?
+cart.map((p,i)=>`
+<div class="cartline">
+<span>${esc(p.name)}</span>
+<strong>${esc(currency)} ${money(p.price)}</strong>
+<button onclick="removeCart(${i})">Remove</button>
+</div>`).join("")
+:"Your bag is empty.";
+
 let subtotal=cart.reduce((s,p)=>s+Number(p.price),0);
+
 $("cartTotal").textContent="Subtotal: "+currency+" "+money(subtotal);
 $("count").textContent=cart.length;
 }
-function removeCart(i){cart.splice(i,1);updateCart()}
-function buyNow(id){let p=products.find(x=>String(x.id)===String(id));if(!p||p.stock<=0)return alert("This product is out of stock.");cart=[p];updateCart();openCheckout()}
-function orderCart(){if(!cart.length)return alert("Your cart is empty.");openCheckout()}
+
+function removeCart(i){
+cart.splice(i,1);
+updateCart();
+}
+
+function buyNow(id){
+let p=products.find(x=>String(x.id)===String(id));
+
+if(!p||p.stock<=0){
+return alert("This product is out of stock.");
+}
+
+cart=[p];
+updateCart();
+openCheckout();
+}
+
+function orderCart(){
+if(!cart.length)return alert("Your cart is empty.");
+openCheckout();
+}
+
 function hidePanels(){
 $("cartPanel").style.display="none";
 $("checkoutPanel").style.display="none";
 $("trackingPanel").style.display="none";
 }
-function showCart(){hidePanels();$("cartPanel").style.display="block";updateCart();$("cartPanel").scrollIntoView({behavior:"smooth"})}
+
+function showCart(){
+hidePanels();
+$("cartPanel").style.display="block";
+updateCart();
+$("cartPanel").scrollIntoView({behavior:"smooth"});
+}
+
 function totals(){
 let subtotal=cart.reduce((s,p)=>s+Number(p.price),0);
 let shipping=(freeLimit>0&&subtotal>=freeLimit)?0:deliveryCharge;
 return{subtotal,shipping,total:subtotal+shipping};
 }
+
 function openCheckout(){
 if(!cart.length)return alert("Your cart is empty.");
-hidePanels();$("checkoutPanel").style.display="block";
+
+hidePanels();
+$("checkoutPanel").style.display="block";
+
 let t=totals();
-$("checkoutTotal").textContent="Subtotal: "+currency+" "+money(t.subtotal)+" | Delivery: "+currency+" "+money(t.shipping)+" | Total: "+currency+" "+money(t.total);
-$("checkoutMsg").textContent="";$("placeOrderBtn").disabled=false;$("placeOrderBtn").textContent="PLACE ORDER";
+
+$("checkoutTotal").textContent=
+"Subtotal: "+currency+" "+money(t.subtotal)+
+" | Delivery: "+currency+" "+money(t.shipping)+
+" | Total: "+currency+" "+money(t.total);
+
+$("checkoutMsg").textContent="";
+$("placeOrderBtn").disabled=false;
+$("placeOrderBtn").textContent="PLACE ORDER";
+
 $("checkoutPanel").scrollIntoView({behavior:"smooth"});
 }
+
 async function submitOrder(){
 if(!cart.length)return alert("Your cart is empty.");
-const name=$("customerName").value.trim(),phone=$("customerPhone").value.trim(),address=$("customerAddress").value.trim();
-const msg=$("checkoutMsg"),btn=$("placeOrderBtn");
-if(!name||!phone||!address){msg.textContent="Please complete your name, phone number and delivery address.";return}
-if(phone.replace(/\D/g,"").length<10){msg.textContent="Please enter a valid phone number.";return}
-const t=totals();
-const orderItems=cart.map(p=>({product_id:p.id,name:p.name,price:Number(p.price),quantity:1}));
-if(t.shipping>0)orderItems.push({name:"Delivery Charges",price:t.shipping,quantity:1});
-btn.disabled=true;btn.textContent="PLEASE WAIT...";msg.textContent="Saving your order...";
-try{
-const {data,error}=await db.from("orders").insert([{customer_name:name,customer_phone:phone,customer_address:address,items:orderItems,total:t.total,status:"Pending"}]).select("id").single();
-if(error)throw error;
-const orderId=data.id;
-const lines=cart.map(p=>"- "+p.name+" | "+currency+" "+money(p.price));
-const message="Assalam-o-Alaikum! My order from "+(settings.store_name||"BISMILLAH Kids Wear")+".\n\nOrder ID: #"+orderId+"\nName: "+name+"\nPhone: "+phone+"\nAddress: "+address+"\n\nOrder Details:\n"+lines.join("\n")+"\nDelivery: "+currency+" "+money(t.shipping)+"\nTotal: "+currency+" "+money(t.total)+"\n\nPlease confirm my order.";
-cart=[];updateCart();
-msg.textContent="Your order has been saved! Your Order ID is #"+orderId+". Opening WhatsApp...";
-window.location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(message);
-}catch(e){console.error(e);msg.textContent="Order failed: "+(e.message||"Please try again.");btn.disabled=false;btn.textContent="PLACE ORDER"}
+
+const name=$("customerName").value.trim();
+const phone=$("customerPhone").value.trim();
+const address=$("customerAddress").value.trim();
+const msg=$("checkoutMsg");
+const btn=$("placeOrderBtn");
+
+if(!name||!phone||!address){
+msg.textContent="Please complete your name, phone number and delivery address.";
+return;
 }
+
+if(phone.replace(/\D/g,"").length<10){
+msg.textContent="Please enter a valid phone number.";
+return;
+}
+
+const t=totals();
+
+const orderItems=cart.map(p=>({
+product_id:p.id,
+name:p.name,
+price:Number(p.price),
+quantity:1
+}));
+
+if(t.shipping>0){
+orderItems.push({
+name:"Delivery Charges",
+price:t.shipping,
+quantity:1
+});
+}
+
+btn.disabled=true;
+btn.textContent="PLEASE WAIT...";
+msg.textContent="Saving your order...";
+
+try{
+const {data,error}=await db.from("orders").insert([{
+customer_name:name,
+customer_phone:phone,
+customer_address:address,
+items:orderItems,
+total:t.total,
+status:"Pending"
+}]).select("id").single();
+
+if(error)throw error;
+
+const orderId=data.id;
+
+const lines=cart.map(p=>"- "+p.name+" | "+currency+" "+money(p.price));
+
+const message=
+"Assalam-o-Alaikum! My order from "+(settings.store_name||"BISMILLAH Kids Wear")+".\n\n"+
+"Order ID: #"+orderId+"\n"+
+"Name: "+name+"\n"+
+"Phone: "+phone+"\n"+
+"Address: "+address+"\n\n"+
+"Order Details:\n"+lines.join("\n")+"\n"+
+"Delivery: "+currency+" "+money(t.shipping)+"\n"+
+"Total: "+currency+" "+money(t.total)+"\n\n"+
+"Please confirm my order.";
+
+cart=[];
+updateCart();
+
+msg.textContent="Your order has been saved! Your Order ID is #"+orderId+". Opening WhatsApp...";
+
+window.location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(message);
+
+}catch(e){
+console.error(e);
+msg.textContent="Order failed: "+(e.message||"Please try again.");
+btn.disabled=false;
+btn.textContent="PLACE ORDER";
+}
+}
+
 function showTracking(){
 hidePanels();
 $("trackingPanel").style.display="block";
 $("trackingResult").innerHTML="";
 $("trackingPanel").scrollIntoView({behavior:"smooth"});
 }
+
 async function trackOrder(){
 const orderId=$("trackOrderId").value.trim();
 const phone=$("trackPhone").value.trim();
 const result=$("trackingResult");
 const btn=$("trackBtn");
+
 if(!orderId||!phone){
 result.innerHTML='<div class="track-result">Please enter both your Order ID and phone number.</div>';
 return;
 }
+
 if(!/^\d+$/.test(orderId)){
 result.innerHTML='<div class="track-result">Please enter a valid Order ID.</div>';
 return;
 }
+
 if(phone.replace(/\D/g,"").length<10){
 result.innerHTML='<div class="track-result">Please enter a valid phone number.</div>';
 return;
 }
+
 btn.disabled=true;
 btn.textContent="CHECKING...";
 result.innerHTML='<div class="track-result">Checking your order...</div>';
+
 try{
-const {data,error}=await db.rpc("track_order",{p_order_id:orderId,p_phone:phone});
+const {data,error}=await db.rpc("track_order",{
+p_order_id:orderId,
+p_phone:phone
+});
+
 if(error)throw error;
+
 if(!data||!data.length){
 result.innerHTML='<div class="track-result">No order found. Please check your Order ID and phone number.</div>';
 return;
 }
+
 const order=data[0];
+
 let items=[];
-try{items=Array.isArray(order.items)?order.items:JSON.parse(order.items||"[]")}catch(e){items=[]}
-const itemHtml=items.map(item=>`<div>${esc(item.name||"Item")} × ${Number(item.quantity||1)} — ${esc(currency)} ${money(item.price)}</div>`).join("");
+try{
+items=Array.isArray(order.items)?order.items:JSON.parse(order.items||"[]");
+}catch(e){
+items=[];
+}
+
+const itemHtml=items.map(item=>
+`<div>${esc(item.name||"Item")} × ${Number(item.quantity||1)} — ${esc(currency)} ${money(item.price)}</div>`
+).join("");
+
 const date=order.created_at?new Date(order.created_at).toLocaleString("en-PK"):"";
+
 result.innerHTML=`
 <div class="track-result">
 <div><strong>Order #${esc(order.order_id)}</strong></div>
-<div style="margin:10px 0"><span class="track-status">${esc(order.status||"Pending")}</span></div>
+<div style="margin:10px 0">
+<span class="track-status">${esc(order.status||"Pending")}</span>
+</div>
 ${date?`<div><strong>Order Date:</strong> ${esc(date)}</div>`:""}
-<div style="margin-top:12px"><strong>Order Items:</strong>${itemHtml||"<div>Order details unavailable.</div>"}</div>
-<div style="margin-top:12px"><strong>Total:</strong> ${esc(currency)} ${money(order.total)}</div>
+<div style="margin-top:12px">
+<strong>Order Items:</strong>
+${itemHtml||"<div>Order details unavailable.</div>"}
+</div>
+<div style="margin-top:12px">
+<strong>Total:</strong> ${esc(currency)} ${money(order.total)}
+</div>
 </div>`;
+
 }catch(e){
 console.error("Tracking error:",e);
 result.innerHTML='<div class="track-result">Unable to check your order right now. Please try again later.</div>';
@@ -407,34 +1067,84 @@ btn.disabled=false;
 btn.textContent="TRACK ORDER";
 }
 }
+
 function openDetails(id){
-const p=products.find(x=>String(x.id)===String(id));if(!p)return;
-activeProduct=p;activeGallery=p.gallery.length?p.gallery:(p.image?[p.image]:[]);
+const p=products.find(x=>String(x.id)===String(id));
+
+if(!p)return;
+
+activeProduct=p;
+activeGallery=p.gallery.length?p.gallery:(p.image?[p.image]:[]);
+
 $("detailCategory").textContent=p.cat;
 $("detailName").textContent=p.name;
 $("detailPrice").textContent=currency+" "+money(p.price);
 $("detailDescription").textContent=p.age||"Beautiful outfit for your little one.";
 $("detailStock").textContent=p.stock>0?"Available stock: "+p.stock:"Currently out of stock";
 $("detailImage").src=activeGallery[0]||"";
-$("detailThumbs").innerHTML=activeGallery.map((u,i)=>`<img src="${esc(u)}" class="${i===0?"active":""}" onclick="selectDetailImage(${i})" alt="Product photo ${i+1}">`).join("");
-$("detailAdd").disabled=p.stock<=0;$("detailBuy").disabled=p.stock<=0;
-$("detailAdd").onclick=()=>{addCart(p.id);closeDetails()};
-$("detailBuy").onclick=()=>{closeDetails();buyNow(p.id)};
-$("detailModal").style.display="block";document.body.style.overflow="hidden";
+
+$("detailThumbs").innerHTML=activeGallery.map((u,i)=>
+`<img src="${esc(u)}" class="${i===0?"active":""}" onclick="selectDetailImage(${i})" alt="Product photo ${i+1}">`
+).join("");
+
+$("detailAdd").disabled=p.stock<=0;
+$("detailBuy").disabled=p.stock<=0;
+
+$("detailAdd").onclick=()=>{
+addCart(p.id);
+closeDetails();
+};
+
+$("detailBuy").onclick=()=>{
+closeDetails();
+buyNow(p.id);
+};
+
+$("detailModal").style.display="block";
+document.body.style.overflow="hidden";
 }
+
 function selectDetailImage(i){
-if(!activeGallery[i])return;$("detailImage").src=activeGallery[i];
-document.querySelectorAll("#detailThumbs img").forEach((x,n)=>x.classList.toggle("active",n===i));
+if(!activeGallery[i])return;
+
+$("detailImage").src=activeGallery[i];
+
+document.querySelectorAll("#detailThumbs img").forEach((x,n)=>
+x.classList.toggle("active",n===i)
+);
 }
-function closeDetails(){$("detailModal").style.display="none";document.body.style.overflow=""}
+
+function closeDetails(){
+$("detailModal").style.display="none";
+document.body.style.overflow="";
+}
+
 function showPolicy(type){
-let map={return:["Return Policy",settings.return_policy],privacy:["Privacy Policy",settings.privacy_policy],terms:["Terms & Conditions",settings.terms_conditions]};
-let v=map[type];$("policyTitle").textContent=v[0];$("policyText").textContent=v[1]||"Please contact our store for more information.";
-$("policyModal").style.display="block";document.body.style.overflow="hidden";
+let map={
+return:["Return Policy",settings.return_policy],
+privacy:["Privacy Policy",settings.privacy_policy],
+terms:["Terms & Conditions",settings.terms_conditions]
+};
+
+let v=map[type];
+
+$("policyTitle").textContent=v[0];
+$("policyText").textContent=v[1]||"Please contact our store for more information.";
+
+$("policyModal").style.display="block";
+document.body.style.overflow="hidden";
 }
-function closePolicy(){$("policyModal").style.display="none";document.body.style.overflow=""}
-(async()=>{await loadSettings();await loadProducts()})();
+
+function closePolicy(){
+$("policyModal").style.display="none";
+document.body.style.overflow="";
+}
+
+(async()=>{
+await loadSettings();
+await loadProducts();
+})();
 </script>
+
 </body>
 </html>
-```
